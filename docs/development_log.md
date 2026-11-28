@@ -7,3 +7,14 @@
 - This commit adds repository instructions, artifact exclusions and the next session plan. Its SHA is available in Git history and the day-end report.
 
 The foundation milestone is complete once this commit is published. Pipeline acceptance gates remain open. No runtime tests or cloud operations were needed for the documentation and repository setup. No defects encountered in the validated changes.
+
+## Day 2 — November 28, 2026 (early rerun)
+
+This was a separate development session after Day 1 on the same IST calendar date. The work covered source fixtures and offline ingestion validation.
+
+1. [`dc699e7`](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/dc699e75be95fc701261c8b578feec25ecd45b18) `feat: generate deterministic fulfillment source fixtures` adds the fixture CLI in `ingestion/fixtures.py`. A seeded generator produces repeatable orders, carrier events and returns so late arrivals, duplicate versions and invalid rows can be replayed locally. Two seed-42 CLI runs produced byte-identical exports.
+2. [`cbc09ff`](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/cbc09ff271b284da32540b05ab23094845a216b5) `feat: validate ingestion records and quarantine rejects` adds the validator CLI in `ingestion/validate.py`. It routes valid records and traces invalid records to their source line with reason codes and raw input. The CLI reconciled 10 input lines to 6 accepted and 4 quarantined.
+3. [`e2dced7`](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/e2dced72e1500990b9af40c99223b744208d96cf) `test: verify source fixtures and validation contracts` adds five offline tests in `tests/test_ingestion.py`. `python3 -m unittest discover -s tests -v` passed. It covers repeatability, reconciliation and reject provenance, retention of late and duplicate versions, required fields and strict types, and protection of existing outputs.
+4. `docs: record Day 2 validation and plan ingestion replay` documents the CLI and results in the README, updates the roadmap and hands off historical loading and incremental replay. Review included checking the README command sequence and `git diff --check`.
+
+The foundation milestone is complete and the fixtures and ingestion milestone has offline validation evidence. Zero of the six end-to-end acceptance criteria are fully satisfied (0%). Each still requires downstream integration, modeling, orchestration or deployment evidence. No source-contract defects surfaced in the checks. The validator processes bounded local fixtures and leaves version resolution for the loading layer. Cloud integration tests remain pending approved access. See the [next-session plan](next_session.md).
