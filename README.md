@@ -45,3 +45,33 @@ The validator checks required fields, nonblank strings, UTC timestamps and posit
 | Returns | 3 | 1 | 2 |
 
 The Day 2 CLI smoke test reproduced these counts and all five offline contract tests passed. The next milestone adds batch manifests and historical and incremental replay. See the [next-session plan](docs/next_session.md).
+
+## Replay historical and incremental batches
+
+Run from the repository root with Python 3. Use a fresh directory for the demo.
+
+```bash
+demo=$(mktemp -d)
+python3 -m ingestion.fixtures "$demo/history" --window history
+python3 -m ingestion.fixtures "$demo/delta" --window incremental
+python3 -m ingestion.load "$demo/history" "$demo/state.db" history
+python3 -m ingestion.load "$demo/delta" "$demo/state.db" delta --overlap-days 3
+python3 -m ingestion.load "$demo/delta" "$demo/state.db" delta --overlap-days 3
+python3 -m unittest discover -s tests -v
+```
+
+The target contains one order line, two carrier events, and one return line.
+The two batches contain six accepted records before version resolution and four
+quarantined records. The second delta invocation returns the stored manifest
+and leaves the database unchanged.
+
+The loader snapshots each input file before hashing and validating it. SQLite
+commits the manifest, quarantine, current records and per-source watermarks in
+one transaction. Orders and returns choose the latest `updated_at`, and carrier
+events choose the latest `ingested_at`. Equal timestamps resolve by taking the
+lexicographically larger canonical JSON payload so replay order cannot change the
+winner. The overlap is an inclusive lower bound on source version timestamps.
+An older accepted row aborts the incremental batch. To intentionally replay
+older history, use a new batch ID and omit the overlap option after confirming
+the input window. The loader consumes prepared exports and leaves source-side
+window extraction to a future integration.

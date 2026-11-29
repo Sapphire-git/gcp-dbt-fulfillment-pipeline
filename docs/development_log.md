@@ -18,3 +18,20 @@ This was a separate development session after Day 1 on the same IST calendar dat
 4. `docs: record Day 2 validation and plan ingestion replay` documents the CLI and results in the README, updates the roadmap and hands off historical loading and incremental replay. Review included checking the README command sequence and `git diff --check`.
 
 The foundation milestone is complete and the fixtures and ingestion milestone has offline validation evidence. Zero of the six end-to-end acceptance criteria are fully satisfied (0%). Each still requires downstream integration, modeling, orchestration or deployment evidence. No source-contract defects surfaced in the checks. The validator processes bounded local fixtures and leaves version resolution for the loading layer. Cloud integration tests remain pending approved access. See the [next-session plan](next_session.md).
+
+## Day 3 — November 29, 2026
+
+**Status: complete for offline development.** The work is on the Day 3 feature branch for review. Main and cloud environments were left untouched.
+
+| Verified commit | What changed | Why it was needed | How it was implemented and validated |
+| --- | --- | --- | --- |
+| [`df183e5e6364bcf38d75ee2a3aad1a67f15ab5dc`](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/df183e5e6364bcf38d75ee2a3aad1a67f15ab5dc) | Historical loading and batch manifests in `ingestion/load.py`. | Retries need immutable identity and traceable rejects. | Snapshots inputs, hashes them and atomically writes SQLite records, rejects and counts. Five tests passed. A separate check verified independent fixture manifests match and changed bytes under the same ID are rejected. |
+| [`96f534b47a651959baec427fa6bd74897480ad85`](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/96f534b47a651959baec427fa6bd74897480ad85) | Incremental windows and watermarks in `ingestion/fixtures.py` and `ingestion/load.py`. | Late arrivals and duplicate versions need repeatable results. | The loader applies a per-source overlap and commits watermarks with data. Five tests passed and both CLI batches loaded, reconciling ten raw rows to six accepted versions and four rejects. |
+| [`2756aa99645ba960988922489416afc53ea66d3c`](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/2756aa99645ba960988922489416afc53ea66d3c) | Replay integration tests in `tests/test_load.py`. | Recovery needs evidence that a rejected batch leaves no partial state. | Seven tests passed. Full and split loads produced the same four target records. Tests also checked identical replay state, conflict rejection, a late order correction, quarantine counts and rollback followed by retry. |
+
+The documentation commit also adds the README replay commands, this evidence,
+and the sequenced Day 4 plan. Its SHA is recorded in Git history. The offline
+replay milestone has evidence. Zero of six end-to-end acceptance gates are
+fully closed because KPI replay, dbt, orchestration and deployment evidence
+remain pending. Cloud smoke tests require approval. No cloud resources were
+used. See [Day 4](next_session.md).
