@@ -5,6 +5,7 @@ import hashlib
 import json
 import sqlite3
 from contextlib import closing
+from datetime import datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -17,8 +18,10 @@ VERSIONS = {
 }
 
 
-def load(directory, database, batch_id):
+def load(directory, database, batch_id, overlap_days=None):
     """Commit accepted rows, quarantine and manifest in one transaction."""
+    if overlap_days is not None and not 0 <= overlap_days <= 36500:
+        raise ValueError("Overlap must be between 0 and 36500 days")
     with TemporaryDirectory() as temp:
         snapshot = Path(temp)
         manifest = {}
@@ -57,6 +60,11 @@ def load(directory, database, batch_id):
                 PRIMARY KEY (batch_id, source, line_number)
             )
         """)
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS watermarks (
+                source TEXT PRIMARY KEY, version TEXT NOT NULL
+            )
+        """)
         previous = connection.execute(
             "SELECT manifest FROM batches WHERE batch_id = ?", (batch_id,)
         ).fetchone()
@@ -66,6 +74,15 @@ def load(directory, database, batch_id):
             return manifest
 
         for source, (keys, version_field) in VERSIONS.items():
+            watermark = connection.execute(
+                "SELECT version FROM watermarks WHERE source = ?", (source,)
+            ).fetchone()
+            if overlap_days is not None and watermark:
+                lower_bound = (datetime.fromisoformat(watermark[0].replace("Z", "+00:00"))
+                               - timedelta(days=overlap_days))
+                if any(datetime.fromisoformat(row[version_field].replace("Z", "+00:00"))
+                       < lower_bound for row in accepted[source]):
+                    raise ValueError(f"{source} contains rows outside the overlap window")
             for row in accepted[source]:
                 key = json.dumps([row[field] for field in keys])
                 payload = json.dumps(row, sort_keys=True)
@@ -76,6 +93,12 @@ def load(directory, database, batch_id):
                     WHERE (excluded.version, excluded.payload) >
                           (records.version, records.payload)
                 """, (source, key, row[version_field], payload))
+            if accepted[source]:
+                connection.execute("""
+                    INSERT INTO watermarks VALUES (?, ?)
+                    ON CONFLICT (source) DO UPDATE SET
+                        version = max(watermarks.version, excluded.version)
+                """, (source, max(row[version_field] for row in accepted[source])))
             connection.executemany(
                 "INSERT INTO quarantine VALUES (?, ?, ?, ?)",
                 [(batch_id, source, row["line_number"], json.dumps(row, sort_keys=True))
@@ -96,5 +119,6 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("database", type=Path)
     parser.add_argument("batch_id")
+    parser.add_argument("--overlap-days", type=int)
     args = parser.parse_args()
-    print(json.dumps(load(args.directory, args.database, args.batch_id), sort_keys=True))
+    print(json.dumps(load(args.directory, args.database, args.batch_id, args.overlap_days), sort_keys=True))
