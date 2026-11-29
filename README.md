@@ -2,7 +2,7 @@
 
 A portfolio data engineering project for analyzing delivery performance and returns. The intended users are fulfillment operations leads and analytics engineers.
 
-**Status** — Day 2 completed offline fixture generation, record validation and quarantine. Historical loading, incremental replay, analytics models and cloud deployment are pending.
+**Status** — Offline fixture generation, quarantine and replay are implemented. BigQuery landing contracts and dbt staging are available on the Day 4 branch. Warehouse validation, KPI marts and deployment are pending.
 
 ## Planned flow
 
@@ -75,3 +75,9 @@ An older accepted row aborts the incremental batch. To intentionally replay
 older history, use a new batch ID and omit the overlap option after confirming
 the input window. The loader consumes prepared exports and leaves source-side
 window extraction to a future integration.
+
+## BigQuery landing and dbt staging
+
+The [landing contracts](warehouse/landing/README.md) describe the three tables and the metadata required for replay and version selection. The staging views select one row per order line, carrier event or return ID.
+
+With dbt Core and the BigQuery adapter installed, copy `dbt/profiles.yml.example` to `profiles.yml` in a local profile directory outside the repository. Then run `dbt parse --project-dir dbt --profiles-dir <profile-directory> --no-partial-parse`. Placeholder defaults support parsing. Set the project, dataset, landing dataset and location to approved values before any warehouse execution. See the [development log](docs/development_log.md) for completed offline checks.

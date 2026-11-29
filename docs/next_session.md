@@ -1,13 +1,10 @@
-# Next session — Day 4
+# Next session — Day 5
 
-Start by checking the Day 3 PR and remote branch, then resume from the reviewed
-ingestion changes. Keep builds offline. Cloud smoke tests depend on approval.
+Review the Day 4 feature branch and pull request. If review is pending, base further work on the verified Day 4 head and keep its dependency explicit. Keep cloud execution pending approved access.
 
-## Tomorrow's Planned Commits
-
-| Proposed commit | Purpose and implementation | Dependency | Validation and definition of done |
-| --- | --- | --- | --- |
-| feat: define raw BigQuery landing schemas | Map declared source fields and batch metadata to BigQuery types and document partitioning and load boundaries. | Reviewed ingestion manifest and source contracts. | Compare schema names and types to Python contracts. All three sources have explicit keys, version fields and batch metadata. |
-| feat: initialize dbt project and sources | Add dbt configuration, offline-safe profile example and source YAML for the landing datasets. | Landing schemas and verified adapter prerequisites. | Run dbt parse without warehouse execution where dependencies are available. All three sources appear in the manifest. |
-| feat: model canonical dbt staging records | Add one staging model per source with declared grain and deterministic version selection. | dbt source graph. | Parse the models and add offline fixtures that demonstrate stable duplicate resolution and key grain. |
-| docs: record staging validation and plan fulfillment models | Update README, roadmap, development log and next-session sequence. | Actual staging validation results. | Cross-check links, SHAs and evidence. Identify warehouse checks pending approved access. |
+| Proposed commit | Purpose and dependency | Validation and definition of done |
+| --- | --- | --- |
+| test: verify dbt staging contracts | With the BigQuery adapter available, run a clean parse and declare staging grain and required keys. | All three sources and models appear in the manifest. Record the adapter version and actual parse outcome. |
+| feat: derive order-grain delivery facts | Aggregate staged order lines and join only the explicit full-order carrier completion signal. | Fixtures cover partial shipments, duplicate delivery signals, overdue orders and one row per order. |
+| feat: calculate daily delivery KPIs | Build date-grain metrics on the delivery fact using promise eligibility and lead-time rules. | Reconcile fixture denominators and durations against the documented KPI definitions. |
+| docs: record delivery checks and plan returns modeling | Record actual evidence and hand off the cohort-based unit return model. | The next plan specifies a cutoff, a maturity rule and tests for partial returns. |
