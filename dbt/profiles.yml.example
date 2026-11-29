@@ -1,0 +1,10 @@
+fulfillment:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('DBT_BIGQUERY_PROJECT', 'fulfillment-parse-only') }}"
+      dataset: "{{ env_var('DBT_BIGQUERY_DATASET', 'fulfillment_dev') }}"
+      location: "{{ env_var('DBT_BIGQUERY_LOCATION', 'US') }}"
+      threads: 2

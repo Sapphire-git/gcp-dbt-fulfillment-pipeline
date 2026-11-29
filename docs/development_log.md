@@ -35,3 +35,13 @@ replay milestone has evidence. Zero of six end-to-end acceptance gates are
 fully closed because KPI replay, dbt, orchestration and deployment evidence
 remain pending. Cloud smoke tests require approval. No cloud resources were
 used. See [Day 4](next_session.md).
+
+## Day 4 — November 29, 2026 (early run)
+
+**Status: complete for offline development.** Day 3 was merged in PR #1 before this session.
+
+- [11147c73ff6d6c4b84ccdad6d97e74226398b163](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/11147c73ff6d6c4b84ccdad6d97e74226398b163) Define raw BigQuery landing schemas. Maps all three Python source contracts to explicit BigQuery JSON schemas and documents batch metadata, UTC partitions and reconciliation. The offline field and type comparison passed.
+- [9c69dbe4dd4384a7ede26a9d74619dd18343932b](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/9c69dbe4dd4384a7ede26a9d74619dd18343932b) Initialize dbt and declare landing sources. Adds the dbt project, BigQuery profile example and source configuration so models can address environment-specific landing tables. Static validation found all three source declarations. The dbt adapter was unavailable in this session.
+- [3e60e7c80aca35756920a1a071dd060db8910d26](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/3e60e7c80aca35756920a1a071dd060db8910d26) Model canonical staging records. Adds one staging view per source. Window functions select the latest version per business key and use the canonical payload for timestamp ties. Six SQLite fixture checks passed across both insertion orders.
+
+The handoff updates the README, roadmap and Day 5 plan. Zero of six end-to-end acceptance gates are fully closed. SQLite checks cover row selection. dbt parsing and BigQuery execution remain pending. No cloud resources were used.
