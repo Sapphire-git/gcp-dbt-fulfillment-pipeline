@@ -1,0 +1,112 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "name": "landing",
+      "database": "{{ env_var('DBT_BIGQUERY_PROJECT', 'fulfillment-parse-only') }}",
+      "schema": "{{ env_var('DBT_BIGQUERY_LANDING_DATASET', 'fulfillment_landing') }}",
+      "description": "Accepted source versions. Publish only reconciled batches to these tables.",
+      "tables": [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id"
+            },
+            {
+              "name": "line_id"
+            },
+            {
+              "name": "product_id"
+            },
+            {
+              "name": "ordered_at"
+            },
+            {
+              "name": "promised_at"
+            },
+            {
+              "name": "updated_at"
+            },
+            {
+              "name": "ordered_qty"
+            },
+            {
+              "name": "batch_id"
+            },
+            {
+              "name": "loaded_at"
+            },
+            {
+              "name": "canonical_payload"
+            }
+          ]
+        },
+        {
+          "name": "carrier",
+          "columns": [
+            {
+              "name": "event_id"
+            },
+            {
+              "name": "order_id"
+            },
+            {
+              "name": "shipment_id"
+            },
+            {
+              "name": "event_type"
+            },
+            {
+              "name": "occurred_at"
+            },
+            {
+              "name": "ingested_at"
+            },
+            {
+              "name": "batch_id"
+            },
+            {
+              "name": "loaded_at"
+            },
+            {
+              "name": "canonical_payload"
+            }
+          ]
+        },
+        {
+          "name": "returns",
+          "columns": [
+            {
+              "name": "return_id"
+            },
+            {
+              "name": "order_id"
+            },
+            {
+              "name": "line_id"
+            },
+            {
+              "name": "received_at"
+            },
+            {
+              "name": "updated_at"
+            },
+            {
+              "name": "returned_qty"
+            },
+            {
+              "name": "batch_id"
+            },
+            {
+              "name": "loaded_at"
+            },
+            {
+              "name": "canonical_payload"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

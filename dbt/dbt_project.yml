@@ -1,0 +1,16 @@
+{
+  "name": "fulfillment",
+  "version": "1.0.0",
+  "config-version": 2,
+  "profile": "fulfillment",
+  "model-paths": [
+    "models"
+  ],
+  "models": {
+    "fulfillment": {
+      "staging": {
+        "+materialized": "view"
+      }
+    }
+  }
+}
