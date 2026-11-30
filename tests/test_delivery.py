@@ -49,3 +49,21 @@ class DeliveryTests(unittest.TestCase):
             ("c", "2026-11-04", None),
             ("d", None, None),
         ])
+
+    def test_daily_metrics_exclude_unknown_promises_from_rate(self):
+        from datetime import datetime
+
+        self.db.create_function(
+            "timestamp_diff", 3,
+            lambda end, start, unit: int(
+                (datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds()
+            ),
+        )
+        self.db.execute("update stg_carrier set occurred_at = '2026-11-03' where order_id = 'c'")
+        mart = model_sql("marts/mart_daily_delivery.sql").replace(
+            ", second)", ", 'second')"
+        )
+        self.assertEqual(self.db.execute(mart + " order by delivery_date").fetchall(), [
+            ("2026-11-03", 1, 0, 0, None, 86400.0),
+            ("2026-11-04", 2, 2, 1, 0.5, 259200.0),
+        ])
