@@ -2,7 +2,7 @@
 
 A portfolio data engineering project for analyzing delivery performance and returns. The intended users are fulfillment operations leads and analytics engineers.
 
-**Status** — Offline fixture generation, quarantine and replay are implemented. BigQuery landing contracts, dbt staging and daily delivery KPIs are implemented. Warehouse validation, overdue tracking, return KPIs and deployment are pending.
+**Status** — Offline fixture generation, quarantine and replay are implemented. BigQuery landing contracts, dbt staging and daily delivery KPIs are implemented. Overdue tracking and mature return cohorts are implemented. Warehouse validation and deployment remain pending.
 
 ## Planned flow
 
@@ -89,8 +89,24 @@ timestamp and, when all lines have a known promise, the earliest line promise.
 The earliest valid full-order completion event sets delivery time.
 `mart_daily_delivery` groups completed orders by UTC delivery date. Orders
 without a known promise contribute to volume and elapsed time but are excluded
-from the on-time rate. Overdue backlog and return cohorts are pending.
+from the on-time rate. Overdue backlog and return cohorts use an explicit cutoff.
 
 Run `python -m unittest discover -s tests -v` for the offline suite, including
 delivery reconciliation against staged fixtures. BigQuery SQL execution remains
 pending approved access.
+
+## Cutoff-based fulfillment models
+
+Pass a quoted UTC timestamp such as
+`--vars '{"fulfillment_as_of":"2026-12-01T00:00:00Z"}'` when building the
+cutoff-based marts. `mart_overdue_orders` lists orders placed by the cutoff
+whose promise has passed and whose full delivery is absent or later than the
+cutoff. Delivery at the cutoff closes the order.
+
+`mart_return_cohorts` aggregates ordered and returned units by UTC order date
+and product. An order line becomes eligible when its 30-day window has elapsed.
+Returns received from placement through day 30 are counted, including receipts
+exactly at the end of the window. Multiple returns are summed per line before
+cohort aggregation so they cannot multiply the ordered-unit denominator.
+Both models evaluate business timestamps against today's canonical staging
+records. They do not reconstruct which source versions were known at the cutoff.

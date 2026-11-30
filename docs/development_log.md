@@ -67,3 +67,21 @@ mature return cohorts, orchestration and end-to-end verification remain open.
 A clean `dbt parse` passed with dbt Core 1.12.7 and BigQuery adapter 1.9.2.
 The manifest contained 3 sources, 5 models and 21 declared tests. Parsing ran
 without warehouse queries. The declared dbt data tests still require warehouse execution.
+
+## Day 5 — November 30, 2026, noon IST
+
+**Status: complete for offline development.** Resumed from PR #3 at 873dff1,
+with five verified morning commits and no open issues. The noon branch depends
+on PR #3. No cloud operations were used.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [d0f9a3c2df1d4a1d0ecbdfc454b7e6aeeca2d531](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/d0f9a3c2df1d4a1d0ecbdfc454b7e6aeeca2d531) | Adds `fulfillment_as_of.sql`, `mart_overdue_orders.sql` and a delivery fixture. Compares promise and completion timestamps to a supplied UTC cutoff for repeatable backlog reporting. | 10 Python tests passed, including future completion, missing promises and exact boundaries. |
+| [f87de91c23b8e26852021953efe350765ae983b2](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/f87de91c23b8e26852021953efe350765ae983b2) | Adds `mart_return_cohorts.sql` and `test_returns.py`. Sums qualifying returns per line before grouping mature cohorts by UTC date and product, keeping ordered units from being counted twice. | 11 Python tests passed. The fixture reconciled 3 returned units out of 8 ordered and excluded immature and out-of-window records. |
+| [84b76fdc13714a5ef566000db35b4ab9e651e5c3](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/84b76fdc13714a5ef566000db35b4ab9e651e5c3) | Adds model YAML and two singular dbt tests for composite return cohort grain and return-to-order-line integrity. | 11 Python tests passed. Two clean dbt parses, with and without the cutoff variable, each found 3 sources, 7 models and 32 declared tests. Used dbt Core 1.12.7 and BigQuery adapter 1.9.2. |
+
+The handoff commit documents the cutoff rules, model status, and four sequenced
+[December 1 tasks](next_session.md). Zero of six end-to-end acceptance gates
+are fully closed. Remaining work includes integrated KPI replay, orchestration,
+CI, the runbook and warehouse execution pending approved access. See Git history
+for the handoff commit.
