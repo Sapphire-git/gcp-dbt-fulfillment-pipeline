@@ -1,0 +1,30 @@
+version: 2
+models:
+  - name: int_order_delivery
+    description: One row per order summarizing promise and full-order completion.
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+  - name: mart_daily_delivery
+    description: One row per UTC delivery date.
+    columns:
+      - name: delivery_date
+        data_tests: [not_null, unique]
+  - name: mart_overdue_orders
+    description: One row per overdue order at the selected cutoff.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('int_order_delivery')
+                field: order_id
+  - name: mart_return_cohorts
+    description: One row per UTC order date and product at the selected cutoff.
+    columns:
+      - name: cohort_date
+        data_tests: [not_null]
+      - name: product_id
+        data_tests: [not_null]
