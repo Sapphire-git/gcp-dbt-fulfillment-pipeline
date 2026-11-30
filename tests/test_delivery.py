@@ -67,3 +67,15 @@ class DeliveryTests(unittest.TestCase):
             ("2026-11-03", 1, 0, 0, None, 86400.0),
             ("2026-11-04", 2, 2, 1, 0.5, 259200.0),
         ])
+
+    def test_overdue_orders_respect_cutoff_boundaries(self):
+        model = model_sql("marts/mart_overdue_orders.sql")
+        for cutoff, expected in [
+            ("2026-11-02", []),
+            ("2026-11-03", ["b", "d"]),
+            ("2026-11-04", ["d"]),
+        ]:
+            with self.subTest(cutoff=cutoff):
+                query = model.replace("{{ fulfillment_as_of() }}", "?")
+                rows = self.db.execute(query + " order by order_id", (cutoff,)).fetchall()
+                self.assertEqual([row[0] for row in rows], expected)
