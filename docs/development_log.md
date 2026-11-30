@@ -45,3 +45,25 @@ used. See [Day 4](next_session.md).
 - [3e60e7c80aca35756920a1a071dd060db8910d26](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/3e60e7c80aca35756920a1a071dd060db8910d26) Model canonical staging records. Adds one staging view per source. Window functions select the latest version per business key and use the canonical payload for timestamp ties. Six SQLite fixture checks passed across both insertion orders.
 
 The handoff updates the README, roadmap and Day 5 plan. Zero of six end-to-end acceptance gates are fully closed. SQLite checks cover row selection. dbt parsing and BigQuery execution remain pending. No cloud resources were used.
+
+## Day 5 — November 30, 2026, 8 AM IST
+
+**Status: complete for offline development.** Delivery models passed offline
+checks. The dbt BigQuery adapter download timed out initially and succeeded on retry.
+Warehouse execution remains open pending approved access.
+The verified base was main at 2281d2e after PR #2. No open issues or PRs were
+returned at session start.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [4b699999b37ba47eeaca544e36bb830483f0866d](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/4b699999b37ba47eeaca544e36bb830483f0866d) | Defines required staging fields and keys in `dbt/models/staging/contracts.yml`. A singular test in `dbt/tests/stg_orders_unique_line.sql` checks order-line grain. | JSON syntax check and 7 Python tests passed. dbt tests were declared and remain unrun. |
+| [aba985526b565ad518eb206bf25068d3b6135676](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/aba985526b565ad518eb206bf25068d3b6135676) | Adds `int_order_delivery.sql` and fixtures in `tests/test_delivery.py`. Aggregates order lines and selects the earliest valid full-order delivery event to avoid counting partial shipments. | 8 Python tests passed, covering partial events, duplicate signals, pre-order timestamps and absent promises. |
+| [1f2d1c62bdcf7dfc64924ec7a1d41652bc706fe2](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/1f2d1c62bdcf7dfc64924ec7a1d41652bc706fe2) | Adds `mart_daily_delivery.sql` and a reconciliation test. Groups by UTC delivery date, excludes unknown promises from the rate and averages elapsed seconds across deliveries. | 9 Python tests passed. The fixture reconciles a 50% rate, a zero-denominator date and lead times. SQLite uses a test function for BigQuery timestamp arithmetic. |
+
+This handoff updates the README, roadmap and [noon plan](next_session.md).
+Zero of six end-to-end acceptance gates are fully closed. Overdue tracking,
+mature return cohorts, orchestration and end-to-end verification remain open.
+
+A clean `dbt parse` passed with dbt Core 1.12.7 and BigQuery adapter 1.9.2.
+The manifest contained 3 sources, 5 models and 21 declared tests. Parsing ran
+without warehouse queries. The declared dbt data tests still require warehouse execution.

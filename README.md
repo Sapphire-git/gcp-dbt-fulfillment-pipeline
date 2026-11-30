@@ -2,7 +2,7 @@
 
 A portfolio data engineering project for analyzing delivery performance and returns. The intended users are fulfillment operations leads and analytics engineers.
 
-**Status** — Offline fixture generation, quarantine and replay are implemented. BigQuery landing contracts and dbt staging are available on the Day 4 branch. Warehouse validation, KPI marts and deployment are pending.
+**Status** — Offline fixture generation, quarantine and replay are implemented. BigQuery landing contracts, dbt staging and daily delivery KPIs are implemented. Warehouse validation, overdue tracking, return KPIs and deployment are pending.
 
 ## Planned flow
 
@@ -81,3 +81,16 @@ window extraction to a future integration.
 The [landing contracts](warehouse/landing/README.md) describe the three tables and the metadata required for replay and version selection. The staging views select one row per order line, carrier event or return ID.
 
 With dbt Core and the BigQuery adapter installed, copy `dbt/profiles.yml.example` to `profiles.yml` in a local profile directory outside the repository. Then run `dbt parse --project-dir dbt --profiles-dir <profile-directory> --no-partial-parse`. Placeholder defaults support parsing. Set the project, dataset, landing dataset and location to approved values before any warehouse execution. See the [development log](docs/development_log.md) for completed offline checks.
+
+## Delivery models
+
+`int_order_delivery` has one row per order. It uses the earliest placement
+timestamp and, when all lines have a known promise, the earliest line promise.
+The earliest valid full-order completion event sets delivery time.
+`mart_daily_delivery` groups completed orders by UTC delivery date. Orders
+without a known promise contribute to volume and elapsed time but are excluded
+from the on-time rate. Overdue backlog and return cohorts are pending.
+
+Run `python -m unittest discover -s tests -v` for the offline suite, including
+delivery reconciliation against staged fixtures. BigQuery SQL execution remains
+pending approved access.
