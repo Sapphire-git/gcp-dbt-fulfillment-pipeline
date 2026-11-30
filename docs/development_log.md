@@ -48,8 +48,9 @@ The handoff updates the README, roadmap and Day 5 plan. Zero of six end-to-end a
 
 ## Day 5 — November 30, 2026, 8 AM IST
 
-**Status: retryable.** Delivery models passed offline checks. The dbt BigQuery
-adapter download timed out. Clean dbt parse and warehouse execution remain open.
+**Status: complete for offline development.** Delivery models passed offline
+checks. The dbt BigQuery adapter download timed out initially and succeeded on retry.
+Warehouse execution remains open pending approved access.
 The verified base was main at 2281d2e after PR #2. No open issues or PRs were
 returned at session start.
 
@@ -62,3 +63,7 @@ returned at session start.
 This handoff updates the README, roadmap and [noon plan](next_session.md).
 Zero of six end-to-end acceptance gates are fully closed. Overdue tracking,
 mature return cohorts, orchestration and end-to-end verification remain open.
+
+A clean `dbt parse` passed with dbt Core 1.12.7 and BigQuery adapter 1.9.2.
+The manifest contained 3 sources, 5 models and 21 declared tests. Parsing ran
+without warehouse queries. The declared dbt data tests still require warehouse execution.
