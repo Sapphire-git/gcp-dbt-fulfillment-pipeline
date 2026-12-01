@@ -112,5 +112,7 @@ Both models evaluate business timestamps against today's canonical staging
 records. They do not reconstruct which source versions were known at the cutoff.
 
 ## Local replay and recovery
+`python3 -m demo.acceptance` prints a deterministic JSON report of batch manifests and KPI rows. See the [acceptance evidence](docs/acceptance.md) for expected results and open gates.
+
 
 See the [runbook](docs/runbook.md) for the dated fixture demo, replay recovery and expected KPI results.
