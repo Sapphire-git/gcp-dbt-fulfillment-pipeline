@@ -3,7 +3,7 @@
 import sqlite3
 import unittest
 
-from test_delivery import model_sql
+from demo.kpis import model_sql
 
 
 class ReturnCohortTests(unittest.TestCase):

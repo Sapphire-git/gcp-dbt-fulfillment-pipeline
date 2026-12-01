@@ -1,16 +1,9 @@
 """Validate delivery model logic offline using deterministic staging rows."""
 
-import re
 import sqlite3
 import unittest
-from pathlib import Path
 
-
-MODELS = Path(__file__).resolve().parents[1] / "dbt" / "models"
-
-
-def model_sql(path):
-    return re.sub(r"{{ ref\('([a-z_]+)'\) }}", r"\1", (MODELS / path).read_text())
+from demo.kpis import model_sql
 
 
 class DeliveryTests(unittest.TestCase):
