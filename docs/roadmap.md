@@ -7,7 +7,7 @@ All target dates are in IST. Mark each milestone complete only when there is lin
 | Nov 28 | Foundation | Complete. See the Day 1 requirements, architecture and handoff in the [development log](development_log.md#day-1--november-28-2026). |
 | Nov 28–Dec 2 | Fixtures and ingestion | In progress. Day 2 finished fixtures, validation and quarantine with [five offline tests](development_log.md#day-2--november-28-2026-early-rerun). Day 3 verified historical and incremental replay offline. PR #1 merged. Cloud integration remains pending. See the [Day 3 evidence](development_log.md#day-3--november-29-2026). |
 | Dec 3–6 | BigQuery and dbt | In progress. Day 4 added landing contracts and canonical staging with offline checks. Day 5 added staging contracts and delivery KPI fixtures. See the [development log](development_log.md). Overdue tracking and return cohorts have offline fixture evidence. Integrated fixture replay now reconciles three KPIs offline. Warehouse checks remain open. |
-| Dec 9–10 | Feature completion | In progress. Bounded local replay and a recovery runbook have offline evidence. Airflow integration and hosted CI verification remain pending. |
-| Dec 11–12 | Acceptance handoff | Planned. Execute the acceptance checklist and document results and limitations. |
+| Dec 9–10 | Feature completion | In progress. Bounded local replay and a recovery runbook have offline evidence. The morning hosted CI passed. The offline demo and mid-range recovery have validation evidence. Airflow integration remains pending. |
+| Dec 11–12 | Acceptance handoff | In progress. Two of six gates are verified. See the [acceptance evidence](acceptance.md). |
 
 Cloud smoke testing requires approved access. Track it explicitly if that dependency remains open. The business requirements define the acceptance gates.

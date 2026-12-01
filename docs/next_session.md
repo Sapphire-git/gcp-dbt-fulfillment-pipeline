@@ -1,12 +1,12 @@
-# Next session — December 1, noon IST
+# Next session — December 2, 8 AM IST
 
-Check the remote branch heads, open PRs and development log first. Resume
-only if the morning session has ended. The orchestration branch depends on
-the cohort changes in PR #4.
+Verify the feature branches, open PRs and latest GitHub Actions conclusion
+before choosing a base. Keep the noon work stacked on the morning PR while
+the dependency remains open.
 
 | Proposed commit | Purpose and dependency | Validation and definition of done |
 | --- | --- | --- |
-| test: validate mid-range recovery | Exercise a failed second batch after the first has committed, using the bounded replay CLI. | Assert the first manifest persists, the third batch does not start and rerun matches a clean reference database. |
-| feat: add an offline acceptance command | Reuse fixture generation and bounded replay to provide a repeatable demo in an isolated directory. | Run twice and compare the machine-readable manifests and KPI evidence. |
-| docs: map acceptance gates to evidence | Record observed CI, demo and recovery results once available and identify approved warehouse prerequisites. | Link verified checks to each business acceptance criterion and identify remaining gaps. |
-| docs: add orchestration and replay interview scenarios | Capture operational decisions once the recovery and demo behavior is verified. | Review scenarios against the runner, loader and roadmap, including concurrency, immutable batch IDs and warehouse validation. |
+| test: prove late corrections change affected KPIs | Reuse the documented seed-42 fixture and shared KPI runner to close the correction evidence gap. | Compare the historical and corrected return denominator and rate. Confirm delivery and quarantine expectations. |
+| feat: define local Airflow replay DAG | Wrap the existing bounded replay entry point with explicit configuration and a manual backfill trigger. Reuse the validated retry behavior. | Verify pinned Airflow compatibility, DAG import and bounded date parameters without provisioning cloud resources. |
+| test: validate DAG import and dependencies | Verify execution order and failure propagation for the DAG after its tasks are defined. | Confirm import, expected edges and that an unsuccessful replay prevents downstream success reporting. |
+| docs: document local Airflow operation and evidence | Update the runbook, roadmap and day log using the observed DAG results. | Reproduce documented commands where feasible and record the distinction between local and warehouse checks. |

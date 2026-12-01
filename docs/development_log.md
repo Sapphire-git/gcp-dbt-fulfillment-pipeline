@@ -112,3 +112,24 @@ this evidence was recorded.
 
 **Day status: complete for the morning offline scope.** The noon session
 is pending. See Git history for this documentation commit.
+
+## Day 6 — December 1, 2026, noon IST
+
+**Day status: complete for the planned offline scope.** Resumed the
+verified morning head d465e84 with four morning commits. No open issues
+were returned. The morning [GitHub Actions run](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/46561991151)
+passed. Noon work is in [PR #6](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/pull/6),
+stacked on PR #5.
+
+| Verified commit | Change and rationale | Actual validation |
+| --- | --- | --- |
+| [45fb8e586b58c6d177417fc71ed423b1cfb216f5](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/45fb8e586b58c6d177417fc71ed423b1cfb216f5) | `tests/test_range_recovery.py` exercises a second-batch rejection through the CLI so partial success and recovery can be verified. | 15 tests passed. The failed database matched the first-batch-only reference. The recovered database and manifests matched a clean full-range run. |
+| [365a502aa9e4b2ab5a428b17b20a3b26b03f1fe1](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/365a502aa9e4b2ab5a428b17b20a3b26b03f1fe1) | `demo/acceptance.py` and `demo/kpis.py` generate an isolated fixture run and reuse the mart SQL compatibility layer. Model tests share that layer. | 16 tests passed. Two CLI runs emitted identical JSON with 4 quarantined rows, 1 on-time delivery, 176,400 seconds lead time, 0 overdue orders and a 25% return rate. |
+| [51e7bfaa3c951849037b16f70d23a125f1b82401](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/51e7bfaa3c951849037b16f70d23a125f1b82401) | `docs/interview_preparation.md` explains transaction boundaries, lock handling, manifest conflicts and BigQuery release evidence. | Reviewed against the runner and loader and ran `git show --check`. |
+
+The handoff commit adds the [acceptance matrix](acceptance.md), updates the
+README and roadmap, and records the [December 2 plan](next_session.md).
+Two of six gates are verified. Airflow execution, a direct late-correction
+KPI check, approved warehouse execution and cloud deployment guidance
+remain open. No cloud resources were used. See Git history for the handoff
+commit and the final write-up for post-publication CI status.
