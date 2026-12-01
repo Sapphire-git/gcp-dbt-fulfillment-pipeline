@@ -1,11 +1,12 @@
-# Next session — December 1, 8 AM IST
+# Next session — December 1, noon IST
 
-Check both Day 5 PRs and the remote log before choosing a base. If the cohort
-PR is still stacked on delivery, keep that dependency explicit.
+Check the remote branch heads, open PRs and development log first. Resume
+only if the morning session has ended. The orchestration branch depends on
+the cohort changes in PR #4.
 
 | Proposed commit | Purpose and dependency | Validation and definition of done |
 | --- | --- | --- |
-| test: reconcile end-to-end fixture KPIs | Feed deterministic fixture batches through local ingestion and modeled KPI checks. Reuse the delivered, overdue and return SQL from Day 5. | Document expected KPI rows. Assert full and incremental loads agree and replay is unchanged. |
-| feat: add bounded orchestration workflow | Use the verified local demo stages to define execution order, bounded retries and a validated date-range backfill interface. | Check order and bounds, and simulate a stage failure and retry without advancing downstream work. |
-| ci: validate ingestion and dbt offline | Run Python tests and credential-free dbt parse in GitHub Actions after the local checks are repeatable. | Validate workflow syntax and report the actual workflow conclusion if available. |
-| docs: document local recovery and acceptance evidence | Add runbook commands and triage for failures, replay and backfill. Update the roadmap from actual CI and integration evidence. | Reproduce the documented local steps and list remaining approved warehouse checks. |
+| test: validate mid-range recovery | Exercise a failed second batch after the first has committed, using the bounded replay CLI. | Assert the first manifest persists, the third batch does not start and rerun matches a clean reference database. |
+| feat: add an offline acceptance command | Reuse fixture generation and bounded replay to provide a repeatable demo in an isolated directory. | Run twice and compare the machine-readable manifests and KPI evidence. |
+| docs: map acceptance gates to evidence | Record observed CI, demo and recovery results once available and identify approved warehouse prerequisites. | Link verified checks to each business acceptance criterion and identify remaining gaps. |
+| docs: add orchestration and replay interview scenarios | Capture operational decisions once the recovery and demo behavior is verified. | Review scenarios against the runner, loader and roadmap, including concurrency, immutable batch IDs and warehouse validation. |
