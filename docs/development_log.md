@@ -85,3 +85,30 @@ The handoff commit documents the cutoff rules, model status, and four sequenced
 are fully closed. Remaining work includes integrated KPI replay, orchestration,
 CI, the runbook and warehouse execution pending approved access. See Git history
 for the handoff commit.
+
+## Day 6 — December 1, 2026, 8 AM IST
+
+Resumed from the verified cohort branch at ff7c1a4. Delivery PR #3 had
+merged and cohort PR #4 remained open. GitHub returned no open issues.
+The new feature branch builds on PR #4.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [dbc16608d0f13cd83284b621c095d9d9567eddb2](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/dbc16608d0f13cd83284b621c095d9d9567eddb2) | Adds `tests/test_pipeline.py` to reconcile the same three mart queries against canonical SQLite rows from full and incremental loads. Replaying the delta produced the same KPI rows. | 12 Python tests passed. Delivery lead time was 176,400 seconds, overdue count was zero and the return rate was 25%. |
+| [8a7449f34cdb64334a3aab4a0529ee7ee4d51817](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/8a7449f34cdb64334a3aab4a0529ee7ee4d51817) | Adds `orchestration/replay.py` and `tests/test_replay.py` for date-ordered local replay, input preflight and bounded SQLite lock retries. A failed batch stops subsequent batches. | 14 Python tests passed, including retry exhaustion and successful rerun. |
+
+The recovery runbook describes the CLI sequence. Two invocations produced
+byte-identical manifest output under `cmp`. The README and roadmap now
+point to the local recovery evidence. Zero of six end-to-end acceptance
+gates are fully closed. Airflow execution, approved warehouse execution
+and final acceptance remain pending. No cloud operations were performed.
+See the [noon plan](next_session.md).
+
+[722652b949c07978ae27d6ba401a43ec102acc28](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/722652b949c07978ae27d6ba401a43ec102acc28) adds
+`.github/workflows/offline-validation.yml` to run the Python suite and a
+credential-free dbt parse on pull requests and main. The workflow YAML
+parsed locally and all 14 Python tests passed. Hosted CI was pending when
+this evidence was recorded.
+
+**Day status: complete for the morning offline scope.** The noon session
+is pending. See Git history for this documentation commit.

@@ -2,7 +2,7 @@
 
 A portfolio data engineering project for analyzing delivery performance and returns. The intended users are fulfillment operations leads and analytics engineers.
 
-**Status** — Offline fixture generation, quarantine and replay are implemented. BigQuery landing contracts, dbt staging and daily delivery KPIs are implemented. Overdue tracking and mature return cohorts are implemented. Warehouse validation and deployment remain pending.
+**Status** — Offline fixture generation, quarantine and replay are implemented. BigQuery landing contracts, dbt staging and daily delivery KPIs are implemented. Overdue tracking and mature return cohorts are implemented. The local replay runner supports bounded date ranges and SQLite lock retries. Warehouse validation and deployment remain pending.
 
 ## Planned flow
 
@@ -110,3 +110,7 @@ exactly at the end of the window. Multiple returns are summed per line before
 cohort aggregation so they cannot multiply the ordered-unit denominator.
 Both models evaluate business timestamps against today's canonical staging
 records. They do not reconstruct which source versions were known at the cutoff.
+
+## Local replay and recovery
+
+See the [runbook](docs/runbook.md) for the dated fixture demo, replay recovery and expected KPI results.
