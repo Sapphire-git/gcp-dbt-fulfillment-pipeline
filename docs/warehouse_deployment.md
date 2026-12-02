@@ -43,3 +43,42 @@ batch across the three tables and verify replay with unchanged and changed
 manifests.
 
 See the [BigQuery JSON load documentation](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json).
+
+## Warehouse validation and cost review
+
+After the environment owner approves the sandbox, scope the smoke test to the
+seed-42 historical and incremental fixtures. Confirm the profile points to
+the sandbox before submitting jobs. Compare source counts and the late
+correction against the [acceptance evidence](acceptance.md), and check reject
+provenance in the quarantine artifacts.
+
+The following command is for the approved environment after the landing tables
+are reconciled. Use dbt Core 1.12.7 and dbt-bigquery 1.9.2. Copy
+`dbt/profiles.yml.example` to `profiles.yml` in the directory supplied as
+`PROFILE_DIR` and set the four environment variables above.
+
+```bash
+dbt build --project-dir dbt --profiles-dir "$PROFILE_DIR" --target dev \
+  --vars '{"fulfillment_as_of":"2026-12-01T09:00:00Z"}'
+```
+
+Verify that staging selects the corrected source version and that the delivery,
+overdue and return-cohort rows match the expected local fixture outputs. Save
+the Git SHA, target location, cutoff, batch manifests, dbt run results, BigQuery
+job IDs, bytes billed and KPI comparison. Repeat the suite against the same
+reconciled inputs to confirm stable KPI rows. Source freshness policy is pending
+and is separate from the build.
+
+For on-demand pricing, estimate charges from total expected bytes billed across
+the build, reconciliation and replay checks, using the sandbox region's rate.
+Include Cloud Storage capacity and operations, BigQuery storage and any network
+transfer. Dry-run read-only reconciliation queries and use maximum bytes billed
+per on-demand query where supported. A per-query cap does not limit the sum of
+all jobs. Agree on a total run envelope, retention and stop criteria with the
+owner before execution. Use synthetic fixtures only and avoid relying on
+`LIMIT` to reduce scans. Canonical staging requires access to retained history
+for late corrections. A filter on new landing partitions alone would omit
+earlier source versions.
+
+See [BigQuery cost controls](https://docs.cloud.google.com/bigquery/docs/best-practices-costs)
+and [dbt build behavior](https://docs.getdbt.com/docs/deploy/job-commands).
