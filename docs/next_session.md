@@ -1,12 +1,11 @@
-# Next session — December 2, 8 AM IST
+# Next session — December 2, noon IST
 
-Verify the feature branches, open PRs and latest GitHub Actions conclusion
-before choosing a base. Keep the noon work stacked on the morning PR while
-the dependency remains open.
+Verify the morning branch and PR #7 head, review CI and check for an active
+morning execution before starting. Stack on PR #7 while it remains open.
 
 | Proposed commit | Purpose and dependency | Validation and definition of done |
 | --- | --- | --- |
-| test: prove late corrections change affected KPIs | Reuse the documented seed-42 fixture and shared KPI runner to close the correction evidence gap. | Compare the historical and corrected return denominator and rate. Confirm delivery and quarantine expectations. |
-| feat: define local Airflow replay DAG | Wrap the existing bounded replay entry point with explicit configuration and a manual backfill trigger. Reuse the validated retry behavior. | Verify pinned Airflow compatibility, DAG import and bounded date parameters without provisioning cloud resources. |
-| test: validate DAG import and dependencies | Verify execution order and failure propagation for the DAG after its tasks are defined. | Confirm import, expected edges and that an unsuccessful replay prevents downstream success reporting. |
-| docs: document local Airflow operation and evidence | Update the runbook, roadmap and day log using the observed DAG results. | Reproduce documented commands where feasible and record the distinction between local and warehouse checks. |
+| ci: run local Airflow replay integration | Add a separate Python 3.12 job using the validated dependency pins and temporary metadata database. Depends on the morning integration test. | Run the job commands locally and verify hosted results when available. Success and failure paths execute without credentials. |
+| docs: define GCS landing and warehouse deployment prerequisites | Specify environment inputs, artifact layout, dataset locations and permission requirements before documenting warehouse execution. | Cross-check names against existing landing schemas and dbt profile. Distinguish required setup from provisioned resources. |
+| docs: specify warehouse validation and cost controls | Document the dbt build and test sequence, cost checks and evidence collection after prerequisites are known. | Confirm commands against the profile and model graph. Identify approval gates for warehouse operations. |
+| docs: record deployment readiness and acceptance gaps | Update the README, evidence matrix, roadmap, log and next-session plan after CI and the warehouse runbook are reviewed. | Link actual results and open dependencies. Record a done criterion for every remaining gate. |
