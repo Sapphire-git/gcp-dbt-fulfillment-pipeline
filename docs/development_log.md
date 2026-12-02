@@ -154,3 +154,25 @@ Unconstrained dependencies failed during task startup. The upstream
 constraints resolved the failure. Three of six acceptance gates are
 verified. Hosted Airflow validation and approved warehouse execution remain
 open. No cloud resources were used.
+
+## Day 7 — December 2, 2026, noon IST
+
+**Day status: complete for the planned offline scope.** Resumed the four
+morning commits from PR #7 at 422afbe after its [offline CI passed](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/46797113463).
+GitHub returned no open issues. [PR #8](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/pull/8)
+is stacked on PR #7.
+
+| Verified commit | Change and rationale | Actual validation |
+| --- | --- | --- |
+| [3c2391e478230c41cb7fb0ca5484f224d29877e3](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/3c2391e478230c41cb7fb0ca5484f224d29877e3) | `.github/workflows/offline-validation.yml` adds a separate credential-free Airflow job with Python 3.12 constraints and a temporary metadata database. | Workflow YAML parsed. A fresh constrained install, metadata migration and targeted replay test passed locally. |
+| [d50e898d5ea1b77948c3426939801110f8cb4928](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/d50e898d5ea1b77948c3426939801110f8cb4928) | `docs/warehouse_deployment.md` defines the sandbox, artifact layout, identity scopes and reconciliation prerequisites. | Compared all four environment variables and all three table schemas with the profile and source declarations. |
+| [8a51b73c819e865c515a4f531c5a675e31ef1e58](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/8a51b73c819e865c515a4f531c5a675e31ef1e58) | Extends the deployment guide with a fixed-cutoff dbt build, expected KPI evidence and cost review. | Checked build flags with dbt help. A clean cutoff parse found 3 sources, 7 models and 32 declared tests. BigQuery execution remains pending. |
+
+The handoff updates README, the roadmap, the evidence matrix and the
+[December 3 plan](next_session.md). The offline demo reconciled the expected
+delivery, overdue and return rows. The default suite passed 16 tests with one
+opt-in skip. The morning and noon scopes account for eight commits including
+this handoff. Three of six acceptance gates had confirmed evidence when the
+log was written. Hosted Airflow checks were still running. No cloud operations
+were performed. The local artifact publisher and approved warehouse checks
+remain open.

@@ -1,0 +1,84 @@
+# GCS and BigQuery deployment
+
+The repository currently provides local ingestion and replay, BigQuery landing
+schemas and dbt models. The cloud publisher and infrastructure provisioning
+are pending. Use the following plan to review an isolated fixture environment
+before requesting any cloud operation.
+
+## Environment and access
+
+| Input | Requirement |
+| --- | --- |
+| `DBT_BIGQUERY_PROJECT` | Approved sandbox project that hosts landing and dbt output and runs query jobs. |
+| `DBT_BIGQUERY_LOCATION` | Location of both BigQuery datasets. Choose a Cloud Storage bucket location compatible with it under the BigQuery JSON load rules. |
+| `DBT_BIGQUERY_LANDING_DATASET` | Dataset for `orders`, `carrier` and `returns`. Use the JSON schemas in `warehouse/landing`. |
+| `DBT_BIGQUERY_DATASET` | Separate writable dataset for the dbt models. |
+| GCS bucket and prefix | Private approved location for fixture artifacts. Confirm the retention period and storage charges first. |
+
+Use the example dbt profile with Application Default Credentials. For local
+validation, use a short-lived, approved identity. For eventual automation,
+prefer workload identity federation with a dedicated principal. Grant the
+load principal job creation in the sandbox project, read access to the exact
+input objects and write access to landing only. Grant the dbt principal job
+creation, read access to landing and write access to the dbt dataset. Have
+the environment owner review permission grants separately.
+
+## Batch publication contract
+
+Use immutable object names under a shared batch ID.
+
+| Object | Contents |
+| --- | --- |
+| `accepted/<batch_id>/<source>.jsonl` | Schema-projected UTF-8 newline-delimited JSON for one of the three sources. |
+| `quarantine/<batch_id>/<source>.jsonl` | Rejected input and provenance, with restricted access. |
+| `manifests/<batch_id>.json` | Batch identity, hashes and per-source input, accepted and rejected counts. Publish the ready marker only after reconciliation. |
+
+Apply the [landing contract](../warehouse/landing/README.md) for batch metadata,
+daily UTC partitioning and the canonical payload. Load accepted rows using exact
+object names and explicit schemas. Compare each landing count for the batch
+against its manifest before making the batch available to dbt. Keep consumers
+paused during the initial fixture load and reconciliation. Before automating
+publication, implement a way to prevent readers from seeing a partially loaded
+batch across the three tables and verify replay with unchanged and changed
+manifests.
+
+See the [BigQuery JSON load documentation](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json).
+
+## Warehouse validation and cost review
+
+After the environment owner approves the sandbox, scope the smoke test to the
+seed-42 historical and incremental fixtures. Confirm the profile points to
+the sandbox before submitting jobs. Compare source counts and the late
+correction against the [acceptance evidence](acceptance.md), and check reject
+provenance in the quarantine artifacts.
+
+The following command is for the approved environment after the landing tables
+are reconciled. Use dbt Core 1.12.7 and dbt-bigquery 1.9.2. Copy
+`dbt/profiles.yml.example` to `profiles.yml` in the directory supplied as
+`PROFILE_DIR` and set the four environment variables above.
+
+```bash
+dbt build --project-dir dbt --profiles-dir "$PROFILE_DIR" --target dev \
+  --vars '{"fulfillment_as_of":"2026-12-01T09:00:00Z"}'
+```
+
+Verify that staging selects the corrected source version and that the delivery,
+overdue and return-cohort rows match the expected local fixture outputs. Save
+the Git SHA, target location, cutoff, batch manifests, dbt run results, BigQuery
+job IDs, bytes billed and KPI comparison. Repeat the suite against the same
+reconciled inputs to confirm stable KPI rows. Source freshness policy is pending
+and is separate from the build.
+
+For on-demand pricing, estimate charges from total expected bytes billed across
+the build, reconciliation and replay checks, using the sandbox region's rate.
+Include Cloud Storage capacity and operations, BigQuery storage and any network
+transfer. Dry-run read-only reconciliation queries and use maximum bytes billed
+per on-demand query where supported. A per-query cap does not limit the sum of
+all jobs. Agree on a total run envelope, retention and stop criteria with the
+owner before execution. Use synthetic fixtures only and avoid relying on
+`LIMIT` to reduce scans. Canonical staging requires access to retained history
+for late corrections. A filter on new landing partitions alone would omit
+earlier source versions.
+
+See [BigQuery cost controls](https://docs.cloud.google.com/bigquery/docs/best-practices-costs)
+and [dbt build behavior](https://docs.getdbt.com/docs/deploy/job-commands).
