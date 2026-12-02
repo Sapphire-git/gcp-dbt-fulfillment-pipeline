@@ -119,3 +119,7 @@ See the [runbook](docs/runbook.md) for the dated fixture demo, replay recovery a
 
 The manual local Airflow DAG wraps the same bounded replay runner. The
 [Airflow runbook](docs/runbook.md#local-airflow) covers setup and validation.
+
+The [warehouse deployment guide](docs/warehouse_deployment.md) describes
+the planned GCS and BigQuery fixture environment, reconciliation checks and
+cost review. Warehouse execution is pending approved access.

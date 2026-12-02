@@ -1,11 +1,12 @@
-# Next session — December 2, noon IST
+# Next session — December 3, 8 AM IST
 
-Verify the morning branch and PR #7 head, review CI and check for an active
-morning execution before starting. Stack on PR #7 while it remains open.
+Verify the noon PR head and both hosted jobs. Stack on the latest verified PR
+while the dependency remains open. If the new Airflow job fails, diagnose and
+repair it first, then resume the dependency order below.
 
 | Proposed commit | Purpose and dependency | Validation and definition of done |
 | --- | --- | --- |
-| ci: run local Airflow replay integration | Add a separate Python 3.12 job using the validated dependency pins and temporary metadata database. Depends on the morning integration test. | Run the job commands locally and verify hosted results when available. Success and failure paths execute without credentials. |
-| docs: define GCS landing and warehouse deployment prerequisites | Specify environment inputs, artifact layout, dataset locations and permission requirements before documenting warehouse execution. | Cross-check names against existing landing schemas and dbt profile. Distinguish required setup from provisioned resources. |
-| docs: specify warehouse validation and cost controls | Document the dbt build and test sequence, cost checks and evidence collection after prerequisites are known. | Confirm commands against the profile and model graph. Identify approval gates for warehouse operations. |
-| docs: record deployment readiness and acceptance gaps | Update the README, evidence matrix, roadmap, log and next-session plan after CI and the warehouse runbook are reviewed. | Link actual results and open dependencies. Record a done criterion for every remaining gate. |
+| feat: export accepted landing artifacts locally | Project validated source versions and batch metadata into the documented BigQuery schemas. Reuse the ingestion contracts and stable serialization. | Fixture export conforms to all three schemas and preserves canonical payload and UTC batch metadata. No cloud calls. |
+| feat: reconcile local batch publication artifacts | Add quarantine and manifest outputs after the accepted artifact contract is established. Publish local readiness only after all three source counts reconcile. | Verify counts and provenance, and ensure an incomplete export cannot appear ready. |
+| test: validate landing artifact replay and conflicts | Exercise retry behavior against published local artifacts. Depends on the completed exporter and readiness contract. | Identical inputs preserve artifacts and changed bytes under the same batch ID fail without overwriting prior output. |
+| docs: document fixture packaging and acceptance evidence | Document the command and boundaries after exporter checks pass. Update the README, roadmap, development log and next-session plan. | Reproduce the documented command and link actual evidence and any remaining cloud blockers. |
