@@ -133,3 +133,24 @@ Two of six gates are verified. Airflow execution, a direct late-correction
 KPI check, approved warehouse execution and cloud deployment guidance
 remain open. No cloud resources were used. See Git history for the handoff
 commit and the final write-up for post-publication CI status.
+
+## Day 7 — December 2, 2026, 8 AM IST
+
+**Day status: complete for the morning offline scope.** Noon work is pending.
+Resumed from PR #6 at bd00452 after its offline workflow passed. GitHub
+returned no open issues. [PR #7](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/pull/7)
+is stacked on PR #6.
+
+| Verified commit | Change and rationale | Actual validation |
+| --- | --- | --- |
+| [0a327e7e4dff4662e98fd52eff886f9442a306a2](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/0a327e7e4dff4662e98fd52eff886f9442a306a2) | `tests/test_pipeline.py` compares historical and corrected KPI rows at a common cutoff to verify that a late correction reaches the mart. | 16 tests passed. The return rate moved from 1/3 to 1/4, delivery and overdue rows matched, and four invalid rows were quarantined. |
+| [097ef33b8360741aa2eb8c2e3f0d1617fcedaab6](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/097ef33b8360741aa2eb8c2e3f0d1617fcedaab6) | `orchestration/dags/local_replay.py` and `orchestration/requirements-airflow.txt` wrap bounded replay in a manually triggered two-task DAG with worker-local storage. | Airflow 3.2.2 imported the DAG and exposed both tasks with no schedule. The base suite passed all 16 tests. |
+| [9321a4778cbbe8a0648b01e37a8396c604e52f19](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/9321a4778cbbe8a0648b01e37a8396c604e52f19) | `tests/test_airflow_replay.py` exercises the real local Airflow task runner so replay failures cannot report success. | All 17 tests passed with the Airflow integration enabled and upstream Python 3.12 constraints. An oversized range and a missing batch each left the success task upstream-failed. A valid run created the replay database. |
+
+This documentation commit updates the README, runbook, milestone evidence and
+[noon plan](next_session.md). The documented two-day Airflow CLI smoke test
+passed and the default suite passed 16 tests with one opt-in skip.
+Unconstrained dependencies failed during task startup. The upstream
+constraints resolved the failure. Three of six acceptance gates are
+verified. Hosted Airflow validation and approved warehouse execution remain
+open. No cloud resources were used.

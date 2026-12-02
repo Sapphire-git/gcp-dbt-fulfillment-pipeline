@@ -30,5 +30,37 @@ For seed 42, delivery completes on November 3 in 176,400 seconds, no order
 is overdue at the December 1 cutoff and the mature return cohort contains
 one returned unit out of four.
 
-Warehouse execution, Airflow integration and production recovery evidence
-remain open. See the [roadmap](roadmap.md) for acceptance status.
+Warehouse execution and production recovery evidence remain open. See the [roadmap](roadmap.md) for acceptance status.
+
+## Local Airflow
+
+Use Python 3.12 in a separate environment from dbt. Install the pinned
+Airflow release with the matching upstream dependency constraints.
+
+```bash
+python3.12 -m venv .venv-airflow
+source .venv-airflow/bin/activate
+python -m pip install -r orchestration/requirements-airflow.txt \
+  --constraint https://raw.githubusercontent.com/apache/airflow/constraints-3.2.2/constraints-3.12.txt
+export AIRFLOW_HOME="$(mktemp -d)"
+export AIRFLOW__CORE__DAGS_FOLDER="$PWD/orchestration/dags"
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
+export PYTHONPATH="$PWD"
+airflow db migrate
+```
+
+From the repository root, use the fixture directory from the CLI example
+above. The worker reads the replay root and database from its environment.
+Keep the worker and database on the same local machine. Use a dedicated
+database for the DAG and avoid simultaneous CLI writes to that database.
+
+```bash
+export FULFILLMENT_REPLAY_ROOT="$demo"
+export FULFILLMENT_REPLAY_DB="$demo/airflow-replay.db"
+airflow dags test fulfillment_local_replay \
+  --conf '{"start":"2026-11-29","end":"2026-11-30","overlap_days":3}'
+```
+
+The DAG is manual, permits one active run and reports success after the
+replay task completes. The runner enforces the 31-day limit and owns the
+bounded retries for SQLite locks.

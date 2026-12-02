@@ -116,3 +116,6 @@ records. They do not reconstruct which source versions were known at the cutoff.
 
 
 See the [runbook](docs/runbook.md) for the dated fixture demo, replay recovery and expected KPI results.
+
+The manual local Airflow DAG wraps the same bounded replay runner. The
+[Airflow runbook](docs/runbook.md#local-airflow) covers setup and validation.
