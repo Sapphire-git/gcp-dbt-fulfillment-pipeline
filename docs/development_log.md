@@ -176,3 +176,22 @@ this handoff. Three of six acceptance gates had confirmed evidence when the
 log was written. Hosted Airflow checks were still running. No cloud operations
 were performed. The local artifact publisher and approved warehouse checks
 remain open.
+
+## Day 8 — December 3, 2026, 8 AM IST
+
+**Day status: complete for the morning offline scope.** Started from PR #8
+at 5ab86ee after its offline and Airflow jobs passed. GitHub returned no
+open issues. [PR #9](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/pull/9)
+is stacked on PR #8.
+
+| Verified commit | Change and rationale | Actual validation |
+| --- | --- | --- |
+| [1e58e77bb8a4c74336f5cf77c968e901b90380fa](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/1e58e77bb8a4c74336f5cf77c968e901b90380fa) | `warehouse/landing/export.py` projects the ingestion contracts into landing fields and retains the original canonical JSON for deterministic tie-breaking. | Checked fixture rows against all three schema field sets, including extra fields preserved inside canonical payload and the exact UTC load timestamp. |
+| [a9e2caebbaf287215a7f1cd85e7f6d8f03db2271](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/a9e2caebbaf287215a7f1cd85e7f6d8f03db2271) | The exporter snapshots input bytes, emits accepted and quarantine JSONL and records per-source hashes and counts. A single directory rename exposes the completed package. | Ran the incremental CLI and observed two accepted rows and four rejects. The default suite passed 16 tests with one opt-in skip. |
+| [a7333dd36ce9c250d38d37798ccbb0cdd8cfbf42](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/a7333dd36ce9c250d38d37798ccbb0cdd8cfbf42) | `tests/test_landing_export.py` verifies artifact integrity and replay to catch partial publication and overwrite regressions. | 18 tests passed with one opt-in skip. A simulated write failure left no public batch and recovered on retry. Identical retries preserved bytes and modification times. Changed inputs were rejected. |
+
+The documentation commit records the local command, updates acceptance and
+the roadmap, and gives the [noon plan](next_session.md). The documented
+command reproduced the delta counts. Four of six gates have evidence.
+Remote publishing and approved BigQuery validation remain open. No cloud
+operations were performed.
