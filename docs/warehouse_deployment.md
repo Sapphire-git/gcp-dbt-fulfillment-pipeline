@@ -101,3 +101,26 @@ load timestamp stable on retry. An identical retry verifies the artifacts on
 disk, and changed inputs under the same ID are rejected. The seed-42 delta
 produces two accepted rows and four rejects. Keep quarantine local or use an
 approved restricted location when mapping the local layout to GCS.
+
+## Review the offline load plan
+
+Generate a fresh package using the preceding example, then run:
+
+```bash
+python -m warehouse.landing.plan "$demo/output/delta" \
+  --bucket fixture-bucket --project fixture-project --dataset landing --location US
+```
+
+The planner checks SHA-256 digests for accepted and quarantine files, verifies
+the manifest counts and checks accepted-row batch metadata. Packages from
+before artifact digests were added must be regenerated in a fresh output
+directory. The delta yields orders and carrier jobs. A source with zero accepted
+rows has no load job. Quarantine remains local. The plan shows exact object
+names, table names, fixture row counts and deterministic proposed job IDs.
+The example identifiers are placeholders. The planner performs no cloud calls.
+
+Treat job IDs as retry identifiers for the same target and payload. Before
+executing loads, require immutable object creation and a durable publication
+record that rejects changed content under the same batch ID. A new job ID
+alone does not prevent a second append. Keep dbt gated until all expected
+loads are reconciled.
