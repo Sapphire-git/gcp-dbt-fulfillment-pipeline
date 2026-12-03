@@ -1,12 +1,11 @@
-# Next session — December 3, 8 AM IST
+# Next session — December 3, noon IST
 
-Verify the noon PR head and both hosted jobs. Stack on the latest verified PR
-while the dependency remains open. If the new Airflow job fails, diagnose and
-repair it first, then resume the dependency order below.
+Verify the morning branch, PR checks and development log before starting.
+Stack on the latest verified branch while its PR remains open.
 
 | Proposed commit | Purpose and dependency | Validation and definition of done |
 | --- | --- | --- |
-| feat: export accepted landing artifacts locally | Project validated source versions and batch metadata into the documented BigQuery schemas. Reuse the ingestion contracts and stable serialization. | Fixture export conforms to all three schemas and preserves canonical payload and UTC batch metadata. No cloud calls. |
-| feat: reconcile local batch publication artifacts | Add quarantine and manifest outputs after the accepted artifact contract is established. Publish local readiness only after all three source counts reconcile. | Verify counts and provenance, and ensure an incomplete export cannot appear ready. |
-| test: validate landing artifact replay and conflicts | Exercise retry behavior against published local artifacts. Depends on the completed exporter and readiness contract. | Identical inputs preserve artifacts and changed bytes under the same batch ID fail without overwriting prior output. |
-| docs: document fixture packaging and acceptance evidence | Document the command and boundaries after exporter checks pass. Update the README, roadmap, development log and next-session plan. | Reproduce the documented command and link actual evidence and any remaining cloud blockers. |
+| feat: verify completed landing packages | Use the morning package format to validate counts, checksums and metadata before a package can be planned for upload. | Accept intact fixture output and reject edited files or missing sources. |
+| feat: generate a local deployment plan | Use verified artifacts to map exact GCS object names, BigQuery destinations and job identifiers without submitting requests. | Snapshot the three source mappings and prove changed batches produce distinct job IDs. |
+| test: exercise deployment plan across fixture windows | Run the package verification and planning sequence on both history and delta after the planner is available. | Verify stable rerun results, correct quarantine separation and no cloud calls. |
+| docs: document deployment planning and blockers | Explain the offline planning workflow and update acceptance, roadmap and the next plan. | Reproduce the commands and flag the remaining approved cloud execution dependency. |

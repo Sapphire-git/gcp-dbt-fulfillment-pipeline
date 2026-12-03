@@ -123,3 +123,6 @@ The manual local Airflow DAG wraps the same bounded replay runner. The
 The [warehouse deployment guide](docs/warehouse_deployment.md) describes
 the planned GCS and BigQuery fixture environment, reconciliation checks and
 cost review. Warehouse execution is pending approved access.
+
+The deployment guide also shows how to package a local fixture batch into
+BigQuery-ready JSONL, quarantine files and a reconciled manifest.

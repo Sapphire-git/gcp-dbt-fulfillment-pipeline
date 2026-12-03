@@ -1,7 +1,7 @@
 # GCS and BigQuery deployment
 
 The repository currently provides local ingestion and replay, BigQuery landing
-schemas and dbt models. The cloud publisher and infrastructure provisioning
+schemas and dbt models. The remote publisher and infrastructure provisioning
 are pending. Use the following plan to review an isolated fixture environment
 before requesting any cloud operation.
 
@@ -82,3 +82,22 @@ earlier source versions.
 
 See [BigQuery cost controls](https://docs.cloud.google.com/bigquery/docs/best-practices-costs)
 and [dbt build behavior](https://docs.getdbt.com/docs/deploy/job-commands).
+
+## Package a local fixture batch
+
+Run from the repository root with Python 3.12.
+
+```bash
+demo="$(mktemp -d)"
+python -m ingestion.fixtures "$demo/input" --window incremental
+python -m warehouse.landing.export "$demo/input" "$demo/output" delta 2026-12-03T02:30:00Z
+```
+
+The local layout is `output/delta/accepted/<source>.jsonl`,
+`output/delta/quarantine/<source>.jsonl` and `output/delta/manifest.json`.
+The exporter hashes the exact input bytes and validates that same snapshot.
+It publishes the completed directory in one rename. Keep the batch ID and UTC
+load timestamp stable on retry. An identical retry verifies the artifacts on
+disk, and changed inputs under the same ID are rejected. The seed-42 delta
+produces two accepted rows and four rejects. Keep quarantine local or use an
+approved restricted location when mapping the local layout to GCS.
