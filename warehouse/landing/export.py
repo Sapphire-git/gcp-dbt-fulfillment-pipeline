@@ -23,6 +23,16 @@ def project_row(source, row, batch_id, loaded_at):
     }
 
 
+def artifact_digests(directory):
+    return {
+        f"{kind}/{source}.jsonl": hashlib.sha256(
+            (directory / kind / f"{source}.jsonl").read_bytes()
+        ).hexdigest()
+        for kind in ("accepted", "quarantine")
+        for source in CONTRACTS
+    }
+
+
 def publish(directory, output, batch_id, loaded_at):
     """Publish one complete local batch directory with its reconciled manifest."""
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}", batch_id):
@@ -59,6 +69,7 @@ def publish(directory, output, batch_id, loaded_at):
                        (project_row(source, row, batch_id, loaded_at) for row in accepted))
             write_rows(quarantine_dir / f"{source}.jsonl", rejected)
 
+        manifest["artifacts"] = artifact_digests(staged)
         (staged / "manifest.json").write_text(
             json.dumps(manifest, sort_keys=True) + "\n", encoding="utf-8"
         )

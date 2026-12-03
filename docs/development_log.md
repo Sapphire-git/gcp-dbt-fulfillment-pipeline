@@ -195,3 +195,23 @@ the roadmap, and gives the [noon plan](next_session.md). The documented
 command reproduced the delta counts. Four of six gates have evidence.
 Remote publishing and approved BigQuery validation remain open. No cloud
 operations were performed.
+
+## Day 8 — December 3, 2026, noon IST
+
+**Day status: complete for the planned offline scope.** PR #9 was verified at
+5582282 with both hosted jobs passing. [PR #10](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/pull/10) is stacked
+on PR #9. GitHub returned no open issues.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [8db86553f95fcba120328da2a9afd15345ab5efc](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/8db86553f95fcba120328da2a9afd15345ab5efc) | `warehouse/landing/export.py` and `warehouse/landing/verify.py` record file digests and check package completeness, counts and batch metadata before plans can use the files. | 18 tests passed with one opt-in skip. The planner smoke test exercised the verifier on a newly generated full package. |
+| [a245538ce8f5a6fce6f1fac0caf8971a45a74c0e](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/a245538ce8f5a6fce6f1fac0caf8971a45a74c0e) | `warehouse/landing/plan.py` derives object names, table names, explicit schemas and deterministic proposed job IDs locally. Zero-row sources are skipped and quarantine stays local. | The full fixture CLI generated three plans with expected counts of 3 orders, 2 carrier events and 1 return. |
+| [c6a640f136762f41e6907cb222975c83c3760979](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/c6a640f136762f41e6907cb222975c83c3760979) | `tests/test_deployment_plan.py` covers history and delta mappings, stable reruns, distinct job IDs and blocking altered or missing artifacts. | 20 tests passed with one opt-in skip. |
+
+The documentation commit updates the README, deployment guide, acceptance,
+roadmap and [December 4 plan](next_session.md). The documented delta command
+generated two jobs of one row each. Older packages require regeneration in a
+fresh output directory to add digests. Acceptance remains at four of six gates.
+Durable publication and approved cloud testing remain open. No cloud
+operations were performed. The two sessions account for eight commits
+including this handoff.

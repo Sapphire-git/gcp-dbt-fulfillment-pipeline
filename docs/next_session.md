@@ -1,11 +1,11 @@
-# Next session — December 3, noon IST
+# Next session — December 4, 8 AM IST
 
-Verify the morning branch, PR checks and development log before starting.
-Stack on the latest verified branch while its PR remains open.
+Verify the noon branch and hosted checks before continuing. Stack on the noon
+PR while it remains open.
 
 | Proposed commit | Purpose and dependency | Validation and definition of done |
 | --- | --- | --- |
-| feat: verify completed landing packages | Use the morning package format to validate counts, checksums and metadata before a package can be planned for upload. | Accept intact fixture output and reject edited files or missing sources. |
-| feat: generate a local deployment plan | Use verified artifacts to map exact GCS object names, BigQuery destinations and job identifiers without submitting requests. | Snapshot the three source mappings and prove changed batches produce distinct job IDs. |
-| test: exercise deployment plan across fixture windows | Run the package verification and planning sequence on both history and delta after the planner is available. | Verify stable rerun results, correct quarantine separation and no cloud calls. |
-| docs: document deployment planning and blockers | Explain the offline planning workflow and update acceptance, roadmap and the next plan. | Reproduce the commands and flag the remaining approved cloud execution dependency. |
+| feat: define publication identity and state | Bind batch identity to the verified plan and proposed target before job execution can be modeled. | Identical plans retain the same identity, and changed manifests for an existing batch are rejected. |
+| feat: reconcile per-source load receipts locally | Use that identity to associate load receipts with expected rows and expose readiness only when every source is reconciled. | Reject missing, mismatched and duplicate conflicting receipts. Confirm zero-row sources need no job. |
+| test: exercise publication recovery across retries | Drive interrupted, completed and conflicting fixture publication through the local receipt workflow. | Retry resumes pending sources without duplicating completed state. No cloud calls. |
+| docs: document publication state and recovery | Document the local sequence and update the evidence, roadmap and next-session plan. | Reproduce the documented steps and identify the approved cloud checks still pending. |
