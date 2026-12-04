@@ -67,3 +67,7 @@ mature return cohorts, orchestration and end-to-end verification remain open.
 A clean `dbt parse` passed with dbt Core 1.12.7 and BigQuery adapter 1.9.2.
 The manifest contained 3 sources, 5 models and 21 declared tests. Parsing ran
 without warehouse queries. The declared dbt data tests still require warehouse execution.
+
+## December 4 scope clarification
+
+The project is built and checked offline. The handoff includes runnable cloud assets and instructions for optional use by readers. Earlier references to pending cloud access describe checks outside the project acceptance criteria. Use the current [business requirements](business_requirements.md#acceptance-criteria) to assess completion.

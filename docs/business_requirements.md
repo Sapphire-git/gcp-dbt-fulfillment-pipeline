@@ -25,4 +25,4 @@ Use independently generated, deterministic synthetic exports that can be regener
 - Late corrections update affected rows and marts. Invalid rows remain traceable in quarantine.
 - dbt models enumerate grain and keys. Tests cover uniqueness, relationships and agreed KPI examples.
 - Orchestration supports bounded retries and date-range backfills. CI runs applicable offline checks. The runbook explains triage and recovery.
-- Document GCS and BigQuery deployment, authentication, cost controls and actual validation status. Record cloud smoke-test evidence when approved access is available, or record the missing evidence at handoff.
+- Provide configurable scripts and a runbook for Cloud Storage setup and uploads, BigQuery setup and loads, the dbt build, and Airflow execution. Document authentication, configuration, cost controls and offline validation evidence. Readers may execute these assets in their own environment.
