@@ -128,3 +128,5 @@ The deployment guide also shows how to package a local fixture batch into
 BigQuery-ready JSONL, quarantine files and a reconciled manifest.
 Use the [offline load planner](docs/warehouse_deployment.md#review-the-offline-load-plan)
 to verify a package and review its proposed GCS and BigQuery mappings.
+The [offline receipt registry](docs/warehouse_deployment.md#reconcile-load-receipts-offline)
+rehearses interrupted publication and checks row-count reconciliation before release.

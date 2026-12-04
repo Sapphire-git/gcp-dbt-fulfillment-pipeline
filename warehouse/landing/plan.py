@@ -39,7 +39,13 @@ def deployment_plan(directory, bucket, project, dataset, location):
         }
         identity = json.dumps(job, sort_keys=True).encode()
         jobs.append({"job_id": f"fulfillment_{hashlib.sha256(identity).hexdigest()}", **job})
-    return {"batch_id": batch, "jobs": jobs, "quarantine": "local_only"}
+    return {
+        "batch_id": batch,
+        "target": {"bucket": bucket, "project": project, "dataset": dataset, "location": location},
+        "manifest_sha256": hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest(),
+        "jobs": jobs,
+        "quarantine": "local_only",
+    }
 
 
 if __name__ == "__main__":
