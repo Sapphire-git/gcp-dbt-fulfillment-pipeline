@@ -124,3 +124,20 @@ executing loads, require immutable object creation and a durable publication
 record that rejects changed content under the same batch ID. A new job ID
 alone does not prevent a second append. Keep dbt gated until all expected
 loads are reconciled.
+
+### Reconcile load receipts offline
+
+Use one persistent SQLite registry per deployment environment. Call
+`register_publication(database, package_dir, bucket, project, dataset, location)`
+with a verified package to get the publication identity. A retry returns the
+same identity. Changes to the package manifest or target require a distinct batch ID.
+
+Call `publication_status(database, identity)` for the pending jobs.
+Pass successful receipts as the third argument, each with `job_id`,
+`destination`, `location` and integer `output_rows`. A conflicting receipt
+rolls back that submission. Accepted receipts survive reopening the registry,
+and identical receipts can be submitted again. Zero-row sources have no job.
+When all expected receipts reconcile, the status returns `ready=True`.
+Use `python -m unittest discover -s tests -p test_publication_state.py`
+to reproduce this workflow with simulated receipts. Cloud job lookup,
+success verification and artifact upload still require an execution adapter.

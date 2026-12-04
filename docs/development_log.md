@@ -215,3 +215,23 @@ fresh output directory to add digests. Acceptance remains at four of six gates.
 Durable publication and approved cloud testing remain open. No cloud
 operations were performed. The two sessions account for eight commits
 including this handoff.
+
+## Day 9 — December 4, 2026, noon IST
+
+**Day status: complete for the planned offline scope upon publication of this handoff.**
+The 8 AM session prepared three commits locally and was interrupted before
+publishing them. Noon verified that the feature branch still pointed at
+PR #10, whose hosted offline workflow passed, then resumed those changes.
+No open GitHub issues were found.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [dbf346d512fef541eacad4ba08589c6927ab7a70](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/dbf346d512fef541eacad4ba08589c6927ab7a70) | `warehouse/landing/plan.py` and `state.py` bind the verified manifest and deployment target to one batch in SQLite to prevent a retry from changing the plan. | 20 tests passed, one opt-in skip. |
+| [7ee3c89931e0b76615b2e22a244dc98f6ad9bdee](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/7ee3c89931e0b76615b2e22a244dc98f6ad9bdee) | `warehouse/landing/state.py` reconciles destination, location and rows in a transaction and returns only pending jobs. | 20 tests passed, one opt-in skip. |
+| [2caa430d06d22703c20d46d6c38c43340bfb12dc](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/2caa430d06d22703c20d46d6c38c43340bfb12dc) | `tests/test_publication_state.py` tests interrupted retries, conflicting receipts and zero-row source skipping with an on-disk registry. | 22 tests passed, one opt-in skip. |
+
+This handoff documents the registry, updates the roadmap and sequences the
+[December 5 plan](next_session.md). Both targeted tests and the whitespace
+check passed. Four of six acceptance gates are verified. A remote execution
+adapter and approved BigQuery execution remain pending. No cloud operations
+were performed.

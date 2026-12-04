@@ -1,11 +1,10 @@
-# Next session — December 4, 8 AM IST
+# Next session — December 5, 8 AM IST
 
-Verify the noon branch and hosted checks before continuing. Stack on the noon
-PR while it remains open.
+Verify the publication branch and hosted checks before building on it.
 
 | Proposed commit | Purpose and dependency | Validation and definition of done |
 | --- | --- | --- |
-| feat: define publication identity and state | Bind batch identity to the verified plan and proposed target before job execution can be modeled. | Identical plans retain the same identity, and changed manifests for an existing batch are rejected. |
-| feat: reconcile per-source load receipts locally | Use that identity to associate load receipts with expected rows and expose readiness only when every source is reconciled. | Reject missing, mismatched and duplicate conflicting receipts. Confirm zero-row sources need no job. |
-| test: exercise publication recovery across retries | Drive interrupted, completed and conflicting fixture publication through the local receipt workflow. | Retry resumes pending sources without duplicating completed state. No cloud calls. |
-| docs: document publication state and recovery | Document the local sequence and update the evidence, roadmap and next-session plan. | Reproduce the documented steps and identify the approved cloud checks still pending. |
+| feat: define offline publication execution interfaces | Use the publication plan and registry to describe object storage and load clients that can be substituted in tests. | Offline doubles can identify artifacts by digest and loads by planned job identity. |
+| feat: orchestrate pending publication jobs | Use the interfaces to resume pending work and reconcile only successful, matching results. | Simulated retries reuse matching objects and jobs and reject conflicts. |
+| test: simulate remote publication failure and recovery | Inject upload and load failures into the offline executor. | A resumed run leaves completed work intact and readiness remains false until every receipt matches. |
+| docs: describe publication execution and operator recovery | Record the executor flow, results and approval dependencies. | Reproduce the offline procedure and update acceptance evidence and the next plan. |
