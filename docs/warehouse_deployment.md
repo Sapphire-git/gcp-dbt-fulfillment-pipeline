@@ -141,3 +141,19 @@ When all expected receipts reconcile, the status returns `ready=True`.
 Use `python -m unittest discover -s tests -p test_publication_state.py`
 to reproduce this workflow with simulated receipts. Cloud job lookup,
 success verification and artifact upload still require an execution adapter.
+
+## Offline publication execution and recovery
+
+`warehouse.landing.executor.execute_publication` re-verifies the local package
+and registers the deployment target before calling the injected clients. The
+storage client must atomically create or reuse an object with the planned digest.
+The load client must find or submit the planned job ID in its location, verify
+the job configuration, and return a receipt only after successful completion.
+The executor saves each matching receipt before proceeding. A retry uses the
+same package, target and SQLite file. Quarantine files stay local.
+
+Run `python -m unittest discover -s tests -p test_publication_executor.py` to
+simulate an interrupted upload, lost load response and conflicting results.
+On conflict, inspect the existing object or job and the plan before progressing.
+Keep the registry alongside the corresponding verified package. The injected
+test clients exercise recovery without contacting Google Cloud.

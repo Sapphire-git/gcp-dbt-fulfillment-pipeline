@@ -1,10 +1,11 @@
-# Next session — December 5, 8 AM IST
+# Next session — December 5, noon IST
 
-Verify the publication branch and hosted checks before building on it.
+Verify the morning branch, PR and hosted checks first. Continue the offline
+acceptance scope from PR #12 and use fixture doubles for all cloud interfaces.
 
-| Proposed commit | Purpose and dependency | Validation and definition of done |
+| Proposed commit | Purpose and dependencies | Validation and definition of done |
 | --- | --- | --- |
-| feat: define offline publication execution interfaces | Use the publication plan and registry to describe object storage and load clients that can be substituted in tests. | Offline doubles can identify artifacts by digest and loads by planned job identity. |
-| feat: orchestrate pending publication jobs | Use the interfaces to resume pending work and reconcile only successful, matching results. | Simulated retries reuse matching objects and jobs and reject conflicts. |
-| test: simulate remote publication failure and recovery | Inject upload and load failures into the offline executor. | A resumed run leaves completed work intact and readiness remains false until every receipt matches. |
-| docs: describe publication execution and operator recovery | Record the executor flow, results and approval dependencies. | Reproduce the offline procedure and update acceptance evidence and the next plan. |
+| feat: implement conditional Cloud Storage uploads | Implement the object client against a configurable credentialed backend after the executor contract. | Mock preconditions, same-byte reuse and conflict. No network calls in tests. |
+| feat: implement deterministic BigQuery load submission | Use planned URI, schema and job identity once immutable upload is available. | Simulate lookup, submission, lost response and mismatched configuration. Only successful matching jobs yield receipts. |
+| feat: wire cloud publication into a configurable CLI | Connect adapters to the existing registry after both adapters pass their tests. | Exercise help, configuration validation and execution with injected clients. |
+| docs: record cloud adapter checks and sequence setup | Update the deployment guide, README, roadmap and acceptance evidence after validation. | Reproduce offline commands and record remaining setup, dbt and Airflow work. |

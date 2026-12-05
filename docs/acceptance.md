@@ -11,3 +11,7 @@ This table records the December 3 noon assessment.
 | Model grain and data tests | Partial | Model documentation and local fixtures cover grain and KPI examples. Offline parse found 32 declared tests. Execute the declared tests on the approved warehouse target. |
 | Orchestration, CI and recovery | Verified | Dated replay, retry and recovery checks passed locally. Both jobs passed in the [December 2 final workflow](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/46825731948). |
 | Deployment and cloud validation | Partial | The [deployment guide](warehouse_deployment.md) covers landing, identity, cost controls and validation. Local packaging, immutable replay and checksum-verified load planning are verified. Remote publishing and the approved smoke test remain open. Record missing cloud evidence at handoff if approval is unavailable. |
+
+December 5 offline evidence covers client-injected publication recovery using a
+real SQLite registry. The deployment gate still requires runnable cloud setup,
+publication, dbt and Airflow instructions with offline validation.
