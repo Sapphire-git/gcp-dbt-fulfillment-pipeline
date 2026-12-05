@@ -235,3 +235,20 @@ This handoff documents the registry, updates the roadmap and sequences the
 check passed. Four of six acceptance gates are verified. A remote execution
 adapter and approved BigQuery execution remain pending. No cloud operations
 were performed.
+
+## Day 10 — December 5, 2026, 8 AM IST
+
+**Day status: complete for the planned offline scope upon verified push.**
+Started from PR #11 at 32b1e76 after its hosted offline workflow passed.
+PR #12 defines offline acceptance plus a configurable cloud handoff. This
+branch applies its acceptance criterion while preserving the stacked history.
+
+| Commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [83ee4a8f7fb28e52d78f57ef9bbf27072ee6c164](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/83ee4a8f7fb28e52d78f57ef9bbf27072ee6c164) | `warehouse/landing/clients.py` defines replaceable storage and load interfaces and a typed receipt. | Local discovery passed 22 tests with one opt-in skip. Whitespace check passed. |
+| [28d8caa7895cf3c7fe34b512fbba6c9165afab84](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/28d8caa7895cf3c7fe34b512fbba6c9165afab84) | `warehouse/landing/executor.py` checks bytes against planned digests and records each matching receipt to resume pending loads safely. | Local discovery passed 22 tests with one opt-in skip. Whitespace check passed. |
+| [0c563fa3995ba3ffb24589e4c55acbb1944aa61a](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/0c563fa3995ba3ffb24589e4c55acbb1944aa61a) | `tests/test_publication_executor.py` simulates interrupted uploads, lost load responses and conflicts to verify resumed execution and readiness. | Local discovery passed 24 tests with one opt-in skip. Whitespace check passed. |
+
+The documentation commit records recovery instructions and the [noon plan](next_session.md).
+Four of six acceptance gates have verified evidence. Cloud adapters, setup and
+handoff validation remain open. No cloud operations were performed.

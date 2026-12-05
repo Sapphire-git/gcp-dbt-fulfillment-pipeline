@@ -130,3 +130,8 @@ Use the [offline load planner](docs/warehouse_deployment.md#review-the-offline-l
 to verify a package and review its proposed GCS and BigQuery mappings.
 The [offline receipt registry](docs/warehouse_deployment.md#reconcile-load-receipts-offline)
 rehearses interrupted publication and checks row-count reconciliation before release.
+
+The offline publication executor resumes pending loads through injected storage
+and load clients. Its recovery tests use fixtures and an on-disk SQLite registry.
+The handoff includes configurable Google Cloud commands for optional execution
+by readers. See the [deployment guide](docs/warehouse_deployment.md).
