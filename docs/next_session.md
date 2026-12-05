@@ -1,11 +1,11 @@
-# Next session — December 5, noon IST
+# Next session — December 6, 8 AM IST
 
-Verify the morning branch, PR and hosted checks first. Continue the offline
-acceptance scope from PR #12 and use fixture doubles for all cloud interfaces.
+Verify the December 5 noon branch, pull request and hosted checks before
+starting. Maintain offline execution scope and use shell or SDK doubles.
 
 | Proposed commit | Purpose and dependencies | Validation and definition of done |
 | --- | --- | --- |
-| feat: implement conditional Cloud Storage uploads | Implement the object client against a configurable credentialed backend after the executor contract. | Mock preconditions, same-byte reuse and conflict. No network calls in tests. |
-| feat: implement deterministic BigQuery load submission | Use planned URI, schema and job identity once immutable upload is available. | Simulate lookup, submission, lost response and mismatched configuration. Only successful matching jobs yield receipts. |
-| feat: wire cloud publication into a configurable CLI | Connect adapters to the existing registry after both adapters pass their tests. | Exercise help, configuration validation and execution with injected clients. |
-| docs: record cloud adapter checks and sequence setup | Update the deployment guide, README, roadmap and acceptance evidence after validation. | Reproduce offline commands and record remaining setup, dbt and Airflow work. |
+| feat: generate sandbox landing setup commands | Provide parameterized dataset, bucket and table setup using the existing schema files and region inputs. Depends on the publication target contract. | Run with stub commands and confirm all three schemas, matching location and plan-only defaults. |
+| feat: add reproducible dbt sandbox invocation | Validate required profile variables and invoke the documented fixed-cutoff build after publication is ready. Depends on target setup and receipt output. | Stub dbt, check cutoff and failure propagation, and run a credential-free parse if the adapter is available. |
+| docs: define Airflow sandbox invocation and recovery | Describe DAG variables, handoff and receipt recovery after the setup and dbt interfaces are known. | Check variable names against the DAG and run the local replay test in its constrained environment. |
+| docs: reconcile release evidence and sequence acceptance | Record checks and remaining gaps after the setup, dbt and orchestration work. | Verify README, acceptance matrix and handoff commands agree and record every unverified gate. |

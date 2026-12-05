@@ -135,3 +135,8 @@ The offline publication executor resumes pending loads through injected storage
 and load clients. Its recovery tests use fixtures and an on-disk SQLite registry.
 The handoff includes configurable Google Cloud commands for optional execution
 by readers. See the [deployment guide](docs/warehouse_deployment.md).
+
+Use `python -m warehouse.landing.publish --help` for the publication CLI.
+It prints a verified plan by default. See the
+[publication instructions](docs/warehouse_deployment.md#publish-a-verified-package)
+for prerequisites and optional sandbox execution.

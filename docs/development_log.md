@@ -252,3 +252,23 @@ branch applies its acceptance criterion while preserving the stacked history.
 The documentation commit records recovery instructions and the [noon plan](next_session.md).
 Four of six acceptance gates have verified evidence. Cloud adapters, setup and
 handoff validation remain open. No cloud operations were performed.
+
+## Day 10 — December 5, 2026, noon IST
+
+**Day status: complete for the planned offline scope upon verified publication of this handoff.**
+Resumed from PR #13 at b88ea2b after its hosted offline workflow
+[passed](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/47468029690).
+GitHub returned no open issues.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [b089abc5b2b7cefe7af0ac03f13f2218bbf2160f](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/b089abc5b2b7cefe7af0ac03f13f2218bbf2160f) | `warehouse/landing/gcs.py` uses create-only writes and compares SHA-256 on collision so retries cannot replace a landing object. | 25 tests passed, one opt-in skip. Mock tests cover create, reuse and conflict. Whitespace check passed. |
+| [33e2c260ed20642ee1c975d099f7ce52a739692a](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/33e2c260ed20642ee1c975d099f7ce52a739692a) | `warehouse/landing/bigquery_load.py` recovers load jobs by planned ID and validates configuration and row counts, preventing duplicate append attempts after a lost response. | 28 tests passed, one opt-in skip. Mock tests cover submission, collision, lost response and mismatches. Whitespace check passed. |
+| [85a66e05d9ae832c32db811a2ba05dfc7476c500](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/85a66e05d9ae832c32db811a2ba05dfc7476c500) | `warehouse/landing/publish.py` exposes local planning by default and requires explicit execution and a durable registry for cloud clients. `warehouse/requirements-cloud.txt` pins the optional SDKs. | CLI help worked. 29 tests passed, one opt-in skip. Mock CLI checks cover both modes and missing registry rejection. Whitespace check passed. |
+
+This handoff updates README, deployment, roadmap, acceptance and the
+[December 6 plan](next_session.md). The documented delta command produced two
+one-row plans and kept four rejects local. The full default suite passed 29
+tests with one opt-in skip. Four of six acceptance gates are verified. Runnable
+sandbox setup and dbt and Airflow handoff checks remain open. No Google Cloud
+operations were performed.

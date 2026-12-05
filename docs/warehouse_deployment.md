@@ -157,3 +157,37 @@ simulate an interrupted upload, lost load response and conflicting results.
 On conflict, inspect the existing object or job and the plan before progressing.
 Keep the registry alongside the corresponding verified package. The injected
 test clients exercise recovery without contacting Google Cloud.
+
+## Publish a verified package
+
+From the repository root, run the fixture packaging example above. The CLI
+prints the verified plan by default. This path requires no Google SDK or ADC.
+
+```bash
+python -m warehouse.landing.publish "$demo/output/delta" \
+  --bucket fixture-bucket --project fixture-project --dataset landing --location US
+```
+
+For optional sandbox execution, install `warehouse/requirements-cloud.txt` in
+a virtual environment. Use Application Default Credentials for the sandbox
+identity. Create the landing tables using the schemas in this repository
+before publishing. Supply the sandbox values below and use a registry path
+whose parent directory exists on durable storage.
+
+```bash
+python -m warehouse.landing.publish "$demo/output/delta" \
+  --bucket "$LANDING_BUCKET" --project "$DBT_BIGQUERY_PROJECT" \
+  --dataset "$DBT_BIGQUERY_LANDING_DATASET" --location "$DBT_BIGQUERY_LOCATION" \
+  --registry "$PUBLICATION_REGISTRY" --execute
+```
+
+Grant the publisher object create and read access on the landing bucket and
+restrict object overwrite and deletion. For a retry, retain the same package,
+target, objects and registry. The Storage adapter creates objects with a
+generation precondition and compares bytes on conflict. BigQuery reuses a job
+by project, location and deterministic ID, or submits a load using the planned
+URI and schema. The adapter requires pre-existing tables and verifies the
+configuration and loaded count before recording a receipt. A reported
+`ready: true` indicates that all planned loads have matching receipts. Use that
+signal before running downstream dbt. Investigate any failed BigQuery job or
+receipt mismatch before attempting recovery.
