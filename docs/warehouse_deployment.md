@@ -211,3 +211,6 @@ configuration and loaded count before recording a receipt. A reported
 `ready: true` indicates that all planned loads have matching receipts. Use that
 signal before running downstream dbt. Investigate any failed BigQuery job or
 receipt mismatch before attempting recovery.
+
+Use the [sandbox evidence procedure](sandbox_evidence.md) for batch count
+comparisons, dbt artifacts and the handoff checklist.
