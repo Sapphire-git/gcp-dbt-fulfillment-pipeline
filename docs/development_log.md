@@ -292,3 +292,22 @@ The fixture acceptance demo completed and the default suite passed 31 tests
 with one opt-in skip. Four of six acceptance gates are verified. Warehouse dbt
 results and fully rehearsed handoff evidence remain open. No Google Cloud
 operations were performed.
+
+## Day 11 — December 6, 2026, noon IST
+
+**Day status: complete for the planned offline scope upon publication of this handoff.**
+The four morning commits are on PR #15 at `b03d2ab`. The
+[hosted offline workflow passed](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/47599158778).
+No open GitHub issues were returned.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [8413a28564705c808c17d731a4085c52f30db5bc](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/8413a28564705c808c17d731a4085c52f30db5bc) | `tests/test_sandbox_handoff.py` joins real fixture packages, SQLite receipts and the dbt launcher to test the full offline readiness gate. | The integration test blocked dbt after a lost delta load response and allowed one dbt invocation after recovery with five unique load jobs. |
+| [5aaf264cf25576be61da90b0532aff55605cf530](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/5aaf264cf25576be61da90b0532aff55605cf530) | `warehouse/landing/reconcile.py` and `tests/test_reconciliation.py` derive parameterized count commands from verified package plans, including sources skipped by publication. | Checked qualified tables, batch parameters, and counts of 2/1/1 for history and 1/1/0 for delta in orders/carrier/returns order. |
+| [a6d1a81b31c451725bd49b5ddb69e2685401d5f7](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/a6d1a81b31c451725bd49b5ddb69e2685401d5f7) | `warehouse/landing/check_counts.py` and `tests/test_check_counts.py` compare saved BigQuery count results offline and signal mismatches. | Verified string counts, zero, mismatch status, and rejection of a boolean count. |
+| [01549a6b964684882e0e412b03f953ce4a6c098b](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/01549a6b964684882e0e412b03f953ce4a6c098b) | `docs/sandbox_evidence.md`, deployment guide and README define evidence for all six gates and show capture and comparison steps. | Ran both documented plans against generated fixtures, obtained six matches using simulated captures, and compared two identical demo outputs. |
+
+This handoff updates the roadmap, acceptance matrix and [December 7 plan](next_session.md).
+The default suite passed 34 tests with one opt-in Airflow skip. Four of six
+acceptance gates are verified. Warehouse model tests and live smoke results
+remain unverified. No Google Cloud operations were performed.
