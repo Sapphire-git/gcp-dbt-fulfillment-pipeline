@@ -64,3 +64,24 @@ airflow dags test fulfillment_local_replay \
 The DAG is manual, permits one active run and reports success after the
 replay task completes. The runner enforces the 31-day limit and owns the
 bounded retries for SQLite locks.
+
+### Airflow replay and the warehouse handoff
+
+Use the local DAG command above with start and end dates that match the
+fixture directories. Set `FULFILLMENT_REPLAY_ROOT` to their parent and
+`FULFILLMENT_REPLAY_DB` to a persistent SQLite path accessible to the worker.
+Omit `overlap_days` for the default replay behavior. Keep one replay running
+against that database at a time. Check that both `replay_batches` and
+`report_success` completed before advancing the fixture run.
+
+Airflow reports replay status for local SQLite. The operator takes the same
+dated inputs through the [warehouse handoff](warehouse_deployment.md), where
+the publisher separately reconciles BigQuery load receipts. Keep the fixture
+directories, package artifacts and publication registry together with the
+sandbox evidence. A successful Airflow task confirms local replay only.
+
+If a dated input is missing, restore that fixture directory and rerun the same
+range against the same replay database. For a warehouse failure, retry the
+publication using the original package, target and registry. Advance to dbt
+only after both published packages report readiness. Stop on a receipt mismatch
+and inspect the planned job, stored receipt and existing object before retrying.
