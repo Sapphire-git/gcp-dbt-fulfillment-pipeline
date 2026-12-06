@@ -121,7 +121,7 @@ The manual local Airflow DAG wraps the same bounded replay runner. The
 [Airflow runbook](docs/runbook.md#local-airflow) covers setup and validation.
 
 The [warehouse deployment guide](docs/warehouse_deployment.md) describes
-the planned GCS and BigQuery fixture environment, reconciliation checks and
+the GCS and BigQuery fixture environment, reconciliation checks and
 cost review. Warehouse execution is pending approved access.
 
 The deployment guide also shows how to package a local fixture batch into
@@ -140,3 +140,5 @@ Use `python -m warehouse.landing.publish --help` for the publication CLI.
 It prints a verified plan by default. See the
 [publication instructions](docs/warehouse_deployment.md#publish-a-verified-package)
 for prerequisites and optional sandbox execution.
+
+The reader sandbox guide includes [setup](docs/warehouse_deployment.md#set-up-a-fresh-reader-sandbox), [publication and dbt build](docs/warehouse_deployment.md#warehouse-validation-and-cost-review), and the [Airflow replay handoff](docs/runbook.md#airflow-replay-and-the-warehouse-handoff).
