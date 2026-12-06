@@ -142,3 +142,6 @@ It prints a verified plan by default. See the
 for prerequisites and optional sandbox execution.
 
 The reader sandbox guide includes [setup](docs/warehouse_deployment.md#set-up-a-fresh-reader-sandbox), [publication and dbt build](docs/warehouse_deployment.md#warehouse-validation-and-cost-review), and the [Airflow replay handoff](docs/runbook.md#airflow-replay-and-the-warehouse-handoff).
+
+The [sandbox evidence procedure](docs/sandbox_evidence.md) covers batch count
+reconciliation and the artifacts to retain for acceptance.
