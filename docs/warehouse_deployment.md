@@ -1,9 +1,8 @@
 # GCS and BigQuery deployment
 
-The repository currently provides local ingestion and replay, BigQuery landing
-schemas and dbt models. The remote publisher and infrastructure provisioning
-are pending. Use the following plan to review an isolated fixture environment
-before requesting any cloud operation.
+The repository provides local ingestion and replay, BigQuery landing schemas,
+a resumable publisher and dbt models. Review the commands offline before an
+owner runs them in an isolated fixture environment.
 
 ## Environment and access
 
@@ -13,36 +12,41 @@ before requesting any cloud operation.
 | `DBT_BIGQUERY_LOCATION` | Location of both BigQuery datasets. Choose a Cloud Storage bucket location compatible with it under the BigQuery JSON load rules. |
 | `DBT_BIGQUERY_LANDING_DATASET` | Dataset for `orders`, `carrier` and `returns`. Use the JSON schemas in `warehouse/landing`. |
 | `DBT_BIGQUERY_DATASET` | Separate writable dataset for the dbt models. |
-| GCS bucket and prefix | Private approved location for fixture artifacts. Confirm the retention period and storage charges first. |
+| `LANDING_BUCKET` | Private approved location for fixture artifacts. Confirm the retention period and storage charges first. |
 
-Use the example dbt profile with Application Default Credentials. For local
-validation, use a short-lived, approved identity. For eventual automation,
+Use the example dbt profile with Application Default Credentials. For optional cloud execution, use a short-lived, approved identity. For eventual automation,
 prefer workload identity federation with a dedicated principal. Grant the
 load principal job creation in the sandbox project, read access to the exact
 input objects and write access to landing only. Grant the dbt principal job
 creation, read access to landing and write access to the dbt dataset. Have
 the environment owner review permission grants separately.
 
+## Set up a fresh reader sandbox
+
+Export the four BigQuery inputs above and `LANDING_BUCKET` (the bucket name
+without `gs://`). Run commands from the repository root. Choose a fresh bucket
+and two empty datasets. The setup uses one location for all resources.
+
+```bash
+python -m warehouse.setup_sandbox
+```
+
+Review the printed commands. An authorized reader can rerun the module with
+`--execute` using authenticated `gcloud` and `bq` CLIs. The steps create a
+private bucket, both datasets and three landing tables partitioned daily on
+`loaded_at`. The script stops on the first failed command. After partial
+creation, inspect the existing resources and execute only the remaining
+reviewed commands. Preserve the original resource locations and schemas.
+
 ## Batch publication contract
 
-Use immutable object names under a shared batch ID.
+The publisher uploads only accepted files to
+`accepted/<batch_id>/<source>.jsonl`. Manifests and quarantine stay local.
+Keep consumers paused during loading and use the SQLite registry to
+reconcile all planned load receipts before building downstream models.
 
-| Object | Contents |
-| --- | --- |
-| `accepted/<batch_id>/<source>.jsonl` | Schema-projected UTF-8 newline-delimited JSON for one of the three sources. |
-| `quarantine/<batch_id>/<source>.jsonl` | Rejected input and provenance, with restricted access. |
-| `manifests/<batch_id>.json` | Batch identity, hashes and per-source input, accepted and rejected counts. Publish the ready marker only after reconciliation. |
-
-Apply the [landing contract](../warehouse/landing/README.md) for batch metadata,
-daily UTC partitioning and the canonical payload. Load accepted rows using exact
-object names and explicit schemas. Compare each landing count for the batch
-against its manifest before making the batch available to dbt. Keep consumers
-paused during the initial fixture load and reconciliation. Before automating
-publication, implement a way to prevent readers from seeing a partially loaded
-batch across the three tables and verify replay with unchanged and changed
-manifests.
-
-See the [BigQuery JSON load documentation](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json).
+See the [landing contract](../warehouse/landing/README.md) and the
+[BigQuery JSON load documentation](https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json).
 
 ## Warehouse validation and cost review
 
@@ -52,15 +56,31 @@ the sandbox before submitting jobs. Compare source counts and the late
 correction against the [acceptance evidence](acceptance.md), and check reject
 provenance in the quarantine artifacts.
 
-The following command is for the approved environment after the landing tables
-are reconciled. Use dbt Core 1.12.7 and dbt-bigquery 1.9.2. Copy
-`dbt/profiles.yml.example` to `profiles.yml` in the directory supplied as
-`PROFILE_DIR` and set the four environment variables above.
+Use dbt Core 1.12.7 and dbt-bigquery 1.9.2. Copy
+`dbt/profiles.yml.example` unchanged to `$PROFILE_DIR/profiles.yml`.
+Package both seed-42 windows with distinct batch IDs:
 
 ```bash
-dbt build --project-dir dbt --profiles-dir "$PROFILE_DIR" --target dev \
-  --vars '{"fulfillment_as_of":"2026-12-01T09:00:00Z"}'
+demo="$(mktemp -d)"
+python -m ingestion.fixtures "$demo/history" --window history
+python -m ingestion.fixtures "$demo/incremental" --window incremental
+python -m warehouse.landing.export "$demo/history" "$demo/output" history 2026-12-01T08:00:00Z
+python -m warehouse.landing.export "$demo/incremental" "$demo/output" delta 2026-12-01T08:30:00Z
 ```
+
+Publish `"$demo/output/history"` then `"$demo/output/delta"` using the
+[publication execution command](#publish-a-verified-package). Substitute the
+history path for the first call and use the same target and registry for both. The following command validates
+both packages and prints the fixed-cutoff build locally:
+
+```bash
+python -m warehouse.build_sandbox "$demo/output/history" "$demo/output/delta" \
+  --profiles-dir "$PROFILE_DIR" --registry "$PUBLICATION_REGISTRY"
+```
+
+An authorized reader adds `--execute` after both publications reconcile. The
+launcher checks both plans against the registry and stops if any planned
+receipt is pending. Use the unchanged profile and a dedicated fixture target.
 
 Verify that staging selects the corrected source version and that the delivery,
 overdue and return-cohort rows match the expected local fixture outputs. Save

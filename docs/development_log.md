@@ -272,3 +272,23 @@ one-row plans and kept four rejects local. The full default suite passed 29
 tests with one opt-in skip. Four of six acceptance gates are verified. Runnable
 sandbox setup and dbt and Airflow handoff checks remain open. No Google Cloud
 operations were performed.
+
+## Day 11 — December 6, 2026, 8 AM IST
+
+**Day status: complete for the planned offline scope upon publication of this handoff.**
+Started at PR #14 head `8a03371` after its
+[hosted offline workflow passed](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/47489846194).
+No open issues were returned.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [8e38fc664b2e9c71237c587eff633b08923b20b5](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/8e38fc664b2e9c71237c587eff633b08923b20b5) | `warehouse/setup_sandbox.py` and `tests/test_sandbox_setup.py` build a six-command plan with a private bucket, two datasets and three daily-partitioned tables. Explicit execution is required so readers can review the target first. | The stub test passed for plan-only behavior, all schemas and location. The documented plan printed six commands. |
+| [713914c300bba9878b8873f686dd46d188a37e09](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/713914c300bba9878b8873f686dd46d188a37e09) | `warehouse/build_sandbox.py` and `tests/test_sandbox_build.py` verify two fixture plans and gate the fixed-cutoff dbt build on registry receipts. | Stub checks passed for a pending incremental receipt, the fixed cutoff and a failing dbt subprocess. Real fixture packages worked in plan mode. |
+| [0041e6b8494b7212dc7d26571467b7b2a4651dc4](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/0041e6b8494b7212dc7d26571467b7b2a4651dc4) | `docs/runbook.md` describes local Airflow inputs, task completion and the separate publication retry path. | Checked documented variables and task IDs against DAG source. Both bounded replay tests passed. |
+
+The handoff documents reader commands in README and the deployment guide,
+updates the acceptance matrix and records the [noon plan](next_session.md).
+The fixture acceptance demo completed and the default suite passed 31 tests
+with one opt-in skip. Four of six acceptance gates are verified. Warehouse dbt
+results and fully rehearsed handoff evidence remain open. No Google Cloud
+operations were performed.
