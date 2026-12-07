@@ -1,4 +1,4 @@
-"""Create a deterministic checksum index of required sandbox capture files."""
+"""Create or verify a deterministic checksum index of sandbox captures."""
 
 import argparse
 import hashlib
@@ -26,16 +26,30 @@ def evidence_index(directory):
     return {"version": 1, "sha256": files}
 
 
+def verify_index(directory, expected):
+    saved = expected["sha256"]
+    if expected["version"] != 1 or not isinstance(saved, dict) or set(saved) != set(REQUIRED_FILES):
+        raise ValueError("Index does not cover the required evidence files")
+    actual = evidence_index(directory)["sha256"]
+    return [name for name in REQUIRED_FILES if actual[name] != saved[name]]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--verify", type=Path, metavar="INDEX")
     args = parser.parse_args(argv)
     try:
-        index = evidence_index(args.directory)
-    except (OSError, ValueError) as error:
+        if args.verify is None:
+            result = evidence_index(args.directory)
+        else:
+            changed = verify_index(args.directory, json.loads(args.verify.read_text()))
+            result = {"matches": not changed, "changed": changed}
+    except (OSError, ValueError, TypeError, KeyError) as error:
         parser.error(str(error))
-    print(json.dumps(index, indent=2, sort_keys=True))
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return int(args.verify is not None and not result["matches"])
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
