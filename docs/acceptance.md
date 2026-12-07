@@ -1,7 +1,7 @@
 # Acceptance evidence
 
 The [business requirements](business_requirements.md) define six gates.
-This table records the December 7 morning assessment.
+This table records the December 7 noon assessment.
 
 | Gate | Status | Evidence and remaining work |
 | --- | --- | --- |
@@ -23,3 +23,7 @@ skipped locally. Hosted validation for the morning PR passed.
 The morning suite passed 37 tests with one opt-in Airflow skip. The mart
 capture and comparison flow passed using SQLite and the deterministic demo.
 BigQuery query execution and warehouse dbt results remain unverified.
+
+The noon rehearsal checked a synthetic dbt build and a 19-file evidence
+bundle, including altered and missing captures. These checks add offline
+evidence while the actual warehouse model and deployment gates remain open.

@@ -76,3 +76,35 @@ query job records. The offline workflow also prepares a
 `fulfillment-acceptance` artifact with the reference for the run's Git SHA.
 If warehouse execution was unavailable, record the missing warehouse evidence
 and retain the completed offline checks.
+
+## Check the dbt build and index the captures
+
+After the warehouse build, copy both artifacts from that build's target
+directory before another dbt command can replace them. The default directory
+for the documented invocation is `dbt/target`.
+
+```bash
+mkdir -p "$demo/evidence/dbt"
+cp dbt/target/manifest.json dbt/target/run_results.json "$demo/evidence/dbt/"
+python -m warehouse.check_dbt_build "$demo/evidence/dbt/manifest.json" \
+  "$demo/evidence/dbt/run_results.json" > "$demo/evidence/dbt/summary.json"
+```
+
+The summary checks that both artifacts have the same invocation ID, all
+seven required models succeeded and all declared project data tests passed.
+An incomplete summary blocks warehouse acceptance. Keep the raw artifacts
+and record the unresolved test or model.
+
+Once the landing, mart and dbt checks pass, produce an index outside the
+capture directory and verify it after copying the bundle:
+
+```bash
+python -m warehouse.evidence_index "$demo/evidence" > "$demo/evidence-index.json"
+python -m warehouse.evidence_index "$demo/evidence" --verify "$demo/evidence-index.json"
+```
+
+Keep the original index as the comparison reference. It covers 19 required
+capture files and checks their bytes. Keep source Git SHA, sandbox location,
+job records and restricted package manifests with the handoff separately.
+An offline rehearsal uses synthetic captures and does not establish that
+warehouse queries or dbt tests ran.

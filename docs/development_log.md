@@ -331,3 +331,23 @@ This handoff updates the roadmap, acceptance matrix and [noon plan](next_session
 The default suite passed 37 tests with one opt-in Airflow skip. Four of six
 acceptance gates are verified. Warehouse model tests and live smoke evidence
 remain unverified. No Google Cloud operations were performed.
+
+## Day 12 — December 7, 2026, noon IST
+
+**Day status: complete for the planned offline scope upon publication of this handoff.**
+PR #17 at `696c1ed` passed its
+[hosted offline workflow](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/47736424884).
+The `fulfillment-acceptance` artifact was listed for that head. No open
+GitHub issues were returned.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [2b4738f0a606f9b233f85c957e246c0e157c24c1](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/2b4738f0a606f9b233f85c957e246c0e157c24c1) | `warehouse/check_dbt_build.py` summarizes same-invocation manifest and run-results evidence to expose missing models and nonpassing tests. | Tested complete synthetic evidence, missing nodes/results, a failed data test and mismatched invocation IDs. |
+| [cff96ab02af9f7f580bcf259216e284d9aab9dca](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/cff96ab02af9f7f580bcf259216e284d9aab9dca) | `warehouse/evidence_index.py` hashes 19 required files in sorted order so omissions are visible before delivery. | Checked ordering, a known SHA-256 digest and rejection of an absent artifact. |
+| [56bce5195c3ca1def25cf489b70bc1e4b276309e](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/56bce5195c3ca1def25cf489b70bc1e4b276309e) | Added index verification so reviewers can detect changed files against the original reference. | Verified unchanged files pass, a modified file is reported by path and a partial index is rejected. |
+| [3a951286610603089b889f92d4da1e137a5e4d0b](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/3a951286610603089b889f92d4da1e137a5e4d0b) | `tests/test_reader_evidence_bundle.py` integrates generated packages, simulated captures, dbt summary and checksums to rehearse the reader flow. | A complete bundle passed. An altered delta count changed its checksum and a missing capture blocked verification. |
+
+This handoff documents the checked commands and the [December 8 plan](next_session.md).
+The default suite passed 41 tests with one opt-in Airflow skip. Four of six
+acceptance gates are verified. Actual warehouse build and smoke evidence remain
+unverified. No Google Cloud operations were performed.
