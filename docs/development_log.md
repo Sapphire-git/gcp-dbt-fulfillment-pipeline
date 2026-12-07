@@ -311,3 +311,23 @@ This handoff updates the roadmap, acceptance matrix and [December 7 plan](next_s
 The default suite passed 34 tests with one opt-in Airflow skip. Four of six
 acceptance gates are verified. Warehouse model tests and live smoke results
 remain unverified. No Google Cloud operations were performed.
+
+## Day 12 — December 7, 2026, 8 AM IST
+
+**Day status: complete for the planned offline scope upon publication of this handoff.**
+Started from PR #16 at `20e0aa1` after the
+[hosted offline workflow passed](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/47618969853).
+No open GitHub issues were returned.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [03ec8b8993c19780421808698ebfae05792265c4](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/03ec8b8993c19780421808698ebfae05792265c4) | `warehouse/mart_evidence.py` and its test emit reviewable capture commands at the published mart grains with UTC timestamp projections. | Verified all three qualified relations, grain ordering and sandbox location. |
+| [c04c12d862961955a238f1b468b51b14791f8761](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/c04c12d862961955a238f1b468b51b14791f8761) | `warehouse/check_marts.py` and its test compare captured rows at the demo cutoff, with numerical tolerance for floating KPIs. `demo/acceptance.py` exposes the cutoff. | Verified all marts matched a simulated capture and that a changed KPI and missing cohort produced a failing status. |
+| [dbbb7964bbc57e3e87408dbbf24cab82a8abae78](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/dbbb7964bbc57e3e87408dbbf24cab82a8abae78) | The offline workflow compares two demo runs and retains the reference for reviewers. | Parsed YAML, ran the comparison step locally and verified its report path and nonempty output. |
+| [9e3d90af85e654bff4bf428761a8d787d52a9ad8](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/9e3d90af85e654bff4bf428761a8d787d52a9ad8) | `tests/test_mart_evidence_flow.py` connects generated SQL projections to comparison input to catch schema drift. | Ran all three projections in SQLite using fixture rows and a timestamp stub. The comparison passed. |
+| [100e01d8aa5bdc0a84dbcc2c6d236db9d8d2e606](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/100e01d8aa5bdc0a84dbcc2c6d236db9d8d2e606) | README and `docs/sandbox_evidence.md` show how to generate, save and compare mart evidence. | Ran the command generator and all three mart checks locally. |
+
+This handoff updates the roadmap, acceptance matrix and [noon plan](next_session.md).
+The default suite passed 37 tests with one opt-in Airflow skip. Four of six
+acceptance gates are verified. Warehouse model tests and live smoke evidence
+remain unverified. No Google Cloud operations were performed.
