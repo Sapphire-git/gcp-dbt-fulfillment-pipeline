@@ -1,12 +1,11 @@
-# Next session — December 7, 8 AM IST
+# Next session — December 7, noon IST
 
-Verify the December 6 noon branch, stacked pull request and hosted checks
-before editing. Keep all execution offline and retain the December 9–10
-feature completion and December 12 acceptance handoff targets.
+Check the morning stacked PR, its hosted workflow and the acceptance artifact
+before picking up the next work. All development checks remain offline.
 
 | Proposed commit | Purpose and dependencies | Validation and definition of done |
 | --- | --- | --- |
-| feat: generate mart evidence query commands | Extend the reader evidence workflow from landing counts to the three documented marts using the sandbox dbt target. Depends on the model grain and sandbox inputs. | Check all three qualified relations and stable result ordering with offline tests. Emit only reviewable commands. |
-| feat: compare captured mart results with fixture expectations | Check warehouse captures against the local demo at the documented cutoff. Depends on the mart output columns and fixed fixture results. | Use synthetic captures to cover known matches, missing rows and KPI differences. Return a failing status on a mismatch. |
-| ci: retain the deterministic offline acceptance report | Preserve the canonical demo output for PR reviewers. Depends on the existing acceptance demo and offline CI. | Run the demo twice, compare outputs, and verify workflow syntax and artifact path before publication. |
-| docs: connect mart evidence to the final handoff checklist | Tie the new CLI and CI evidence to the relevant acceptance gates. Depends on the preceding commands and checks. | Rehearse the documented commands with fixtures, verify links, and record each outstanding warehouse or review gate. |
+| feat: inspect captured dbt build evidence | Summarize saved manifest and run result artifacts against the required models and test outcomes. Depends on the documented repo models and reader build. | Exercise missing model IDs, failed tests and a complete synthetic build. Report incomplete evidence and return a failing status. |
+| feat: index sandbox evidence files and checksums | Make omissions and changed files visible for reviewers using the evidence directory layout and build summary. | Build an index from synthetic captures and verify stable sorted paths, digests and missing-file errors. |
+| test: rehearse a reader evidence bundle offline | Combine landing, mart and dbt captures from a deterministic fixture rehearsal. Depends on the two preceding tools. | Verify a complete bundle passes and an altered or absent capture fails. Use no cloud clients. |
+| docs: record acceptance bundle checks and sequence feature closeout | Update the guide, roadmap, acceptance matrix and development log after the rehearsal. | Walk all documented commands and record which gates still require hosted, review or warehouse evidence. Keep December 9–10 feature completion and December 12 handoff targets visible. |

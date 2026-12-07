@@ -1,7 +1,7 @@
 # Acceptance evidence
 
 The [business requirements](business_requirements.md) define six gates.
-This table records the December 6 noon assessment.
+This table records the December 7 morning assessment.
 
 | Gate | Status | Evidence and remaining work |
 | --- | --- | --- |
@@ -19,3 +19,7 @@ Google Cloud execution and warehouse dbt results remain unverified.
 
 The noon suite ran 35 tests, with 34 passing and the opt-in Airflow test
 skipped locally. Hosted validation for the morning PR passed.
+
+The morning suite passed 37 tests with one opt-in Airflow skip. The mart
+capture and comparison flow passed using SQLite and the deterministic demo.
+BigQuery query execution and warehouse dbt results remain unverified.
