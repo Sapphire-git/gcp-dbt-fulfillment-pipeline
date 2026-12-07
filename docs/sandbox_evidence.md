@@ -49,7 +49,30 @@ another batch to repair a count without determining the cause.
 | Orchestration, CI and recovery | Hosted workflow URL, local Airflow run outcome and recovery test showing that retry reaches dbt only after all receipts reconcile. |
 | Deployment and cloud validation | Reviewed setup and publication commands, target and location, receipts, landing comparisons, warehouse KPI results, job IDs and bytes billed. |
 
-After the authorized warehouse build, compare delivery, overdue and return
-cohort results with the local demo at the same cutoff. Save both snapshots
-and explain any differences. If warehouse execution was unavailable, record
-the missing warehouse evidence and retain the completed offline checks.
+## Mart reconciliation after the reader build
+
+From the repository root, generate the capture commands and the local fixture
+reference after building the marts at the documented cutoff:
+
+```bash
+mkdir -p "$demo/evidence/marts"
+python -m warehouse.mart_evidence > "$demo/evidence/marts/commands.json"
+python -m demo.acceptance > "$demo/evidence/fulfillment-acceptance.json"
+```
+
+The sandbox owner can run each reviewed argument array against the dedicated
+fixture target. Save the JSON outputs as `delivery.json`, `overdue.json` and
+`return_cohorts.json` in the marts directory. For an empty mart, save `[]`.
+The queries capture up to 1,000 rows per mart, which covers this fixture run.
+
+```bash
+python -m warehouse.check_marts "$demo/evidence/fulfillment-acceptance.json" \
+  "$demo/evidence/marts" > "$demo/evidence/mart-comparison.json"
+```
+
+A passing comparison reports no missing keys, unexpected keys or differing
+columns. Save it with the three captures, the dbt build artifacts and the
+query job records. The offline workflow also prepares a
+`fulfillment-acceptance` artifact with the reference for the run's Git SHA.
+If warehouse execution was unavailable, record the missing warehouse evidence
+and retain the completed offline checks.
