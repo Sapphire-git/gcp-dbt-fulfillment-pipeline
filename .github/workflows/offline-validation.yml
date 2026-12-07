@@ -19,6 +19,17 @@ jobs:
           python-version: '3.12'
       - name: Test ingestion, KPI reconciliation and replay
         run: python -m unittest discover -s tests -v
+      - name: Verify deterministic fixture acceptance report
+        run: |
+          python -m demo.acceptance > "$RUNNER_TEMP/fulfillment-acceptance.json"
+          python -m demo.acceptance > "$RUNNER_TEMP/fulfillment-acceptance-repeat.json"
+          cmp "$RUNNER_TEMP/fulfillment-acceptance.json" "$RUNNER_TEMP/fulfillment-acceptance-repeat.json"
+      - name: Upload fixture acceptance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: fulfillment-acceptance
+          path: ${{ runner.temp }}/fulfillment-acceptance.json
+          if-no-files-found: error
       - name: Install dbt
         run: python -m pip install dbt-core==1.12.7 dbt-bigquery==1.9.2
       - name: Parse dbt project without warehouse access
