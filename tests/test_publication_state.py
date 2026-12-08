@@ -1,12 +1,16 @@
 """Exercise publication recovery with real packages and an on-disk registry."""
 
+import io
+import json
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ingestion.fixtures import generate
 from warehouse.landing.export import publish
 from warehouse.landing.plan import deployment_plan
+from warehouse.landing.status import main as status_main
 from warehouse.landing.state import (
     publication_status, register_publication, registered_publication_status,
 )
@@ -81,3 +85,21 @@ class PublicationStateTests(unittest.TestCase):
         self.assertEqual(registered_publication_status(self.database, plan),
                          {"ready": True, "pending_jobs": []})
         self.assertEqual(self.database.read_bytes(), reconciled)
+
+    def test_reader_status_tracks_partial_publication_and_recovery(self):
+        args = [str(self.packages[0]), "--registry", str(self.database),
+                "--bucket", "fixture-bucket", "--project", "fixture-project",
+                "--dataset", "landing", "--location", "US"]
+
+        def read_status():
+            with redirect_stdout(io.StringIO()) as output:
+                status_main(args)
+            return json.loads(output.getvalue())
+
+        initial = read_status()
+        first, second = initial["pending_jobs"]
+        publication_status(self.database, self.identity, [receipt(first)])
+        partial = read_status()
+        self.assertEqual(partial, {"ready": False, "pending_jobs": [second]})
+        publication_status(self.database, self.identity, [receipt(second)])
+        self.assertEqual(read_status(), {"ready": True, "pending_jobs": []})
