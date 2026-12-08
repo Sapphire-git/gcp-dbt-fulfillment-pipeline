@@ -1,7 +1,7 @@
 # Acceptance evidence
 
 The [business requirements](business_requirements.md) define six gates.
-This table records the December 8 morning assessment.
+This table records the December 8 noon assessment.
 
 | Gate | Status | Evidence and remaining work |
 | --- | --- | --- |
@@ -30,3 +30,7 @@ evidence while the actual warehouse model and deployment gates remain open.
 
 The December 8 morning checks cover fixture cutoff provenance and a local
 preflight rehearsal against generated packages. Warehouse evidence is still open.
+
+The December 8 noon check verified a copied synthetic bundle against its
+reviewed target, SHA and checksums. The local query plans include optional
+byte caps and estimate commands. No warehouse query ran.

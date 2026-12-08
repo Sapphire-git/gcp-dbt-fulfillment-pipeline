@@ -370,3 +370,22 @@ order and the [noon plan](next_session.md). The default suite passed 44 tests
 with one opt-in Airflow skip. Four of six gates are verified. Warehouse dbt
 execution and the live smoke test remain unverified. No Google Cloud calls
 were made.
+
+## Day 13 — December 8, 2026, noon IST
+
+**Day status: complete for the planned offline scope upon publication of this handoff.**
+PR #19 at `321fe18` passed its [hosted workflow](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/47971297577).
+GitHub listed the fixture artifact for that head. No open issues were returned.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [f6c9a34d60260f9c7deff0de2bbfe2dbd1df7044](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/f6c9a34d60260f9c7deff0de2bbfe2dbd1df7044) | `warehouse/evidence_index.py` records optional fixture cutoff, target and supplied Git SHA so recipients can verify provenance with the checksums. | Index tests covered round-trip, matching and differing SHA, legacy index and malformed SHA. |
+| [5d64e1b72b7727b4779bf503421d550c4fc5e036](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/5d64e1b72b7727b4779bf503421d550c4fc5e036) | The landing and mart planners share the positive byte-cap validator in `warehouse/query_budget.py`. | Checked both planners, preserved unbounded commands on omission and rejected invalid values. |
+| [b3e855c44e74514645538b1102ca90687f2b21d7](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/b3e855c44e74514645538b1102ca90687f2b21d7) | Added opt-in dry-run command rendering for reviewing query estimates before capture. | Targeted tests checked the dry-run flag, unchanged SQL and composition with the cap. |
+| [05b914ae084486a8cb377259feede42e3418c37e](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/05b914ae084486a8cb377259feede42e3418c37e) | `tests/test_reader_evidence_bundle.py` rehearses copying the 19-file synthetic bundle and checks both integrity and provenance. | The copy passed and wrong target, wrong SHA, altered capture and missing capture were detected. |
+| [07bee97faf029adfebc61fdf268d710d312ffce3](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/07bee97faf029adfebc61fdf268d710d312ffce3) | Fixed the mart CLI argument parser after the documented walkthrough exposed the missing options. | Added a CLI regression check for default invocation and cost flags. Reran both documented planners successfully. |
+
+This handoff documents the budget and provenance commands and the
+[December 9 plan](next_session.md). The default suite passed 48 tests with one
+opt-in Airflow skip. Four of six gates are verified. Warehouse model and
+smoke results remain unverified. No Google Cloud calls were made.

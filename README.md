@@ -144,6 +144,6 @@ for prerequisites and optional sandbox execution.
 The reader sandbox guide includes [setup](docs/warehouse_deployment.md#set-up-a-fresh-reader-sandbox), [publication and dbt build](docs/warehouse_deployment.md#warehouse-validation-and-cost-review), and the [Airflow replay handoff](docs/runbook.md#airflow-replay-and-the-warehouse-handoff).
 
 The [sandbox evidence procedure](docs/sandbox_evidence.md) covers landing counts,
-mart result comparisons, dbt build checks and capture checksums.
+mart result comparisons, dbt build checks, query budgets and capture provenance.
 
 Start a reader sandbox review with the [offline preflight](docs/warehouse_deployment.md#preflight-the-reader-sandbox).
