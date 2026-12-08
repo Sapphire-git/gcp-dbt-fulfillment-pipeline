@@ -145,3 +145,5 @@ The reader sandbox guide includes [setup](docs/warehouse_deployment.md#set-up-a-
 
 The [sandbox evidence procedure](docs/sandbox_evidence.md) covers landing counts,
 mart result comparisons, dbt build checks and capture checksums.
+
+Start a reader sandbox review with the [offline preflight](docs/warehouse_deployment.md#preflight-the-reader-sandbox).

@@ -92,6 +92,7 @@ python -m warehouse.check_dbt_build "$demo/evidence/dbt/manifest.json" \
 
 The summary checks that both artifacts have the same invocation ID, all
 seven required models succeeded and all declared project data tests passed.
+It also checks that the run args record the documented fixture cutoff.
 An incomplete summary blocks warehouse acceptance. Keep the raw artifacts
 and record the unresolved test or model.
 

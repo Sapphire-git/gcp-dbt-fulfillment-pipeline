@@ -1,7 +1,7 @@
 # Acceptance evidence
 
 The [business requirements](business_requirements.md) define six gates.
-This table records the December 7 noon assessment.
+This table records the December 8 morning assessment.
 
 | Gate | Status | Evidence and remaining work |
 | --- | --- | --- |
@@ -27,3 +27,6 @@ BigQuery query execution and warehouse dbt results remain unverified.
 The noon rehearsal checked a synthetic dbt build and a 19-file evidence
 bundle, including altered and missing captures. These checks add offline
 evidence while the actual warehouse model and deployment gates remain open.
+
+The December 8 morning checks cover fixture cutoff provenance and a local
+preflight rehearsal against generated packages. Warehouse evidence is still open.
