@@ -46,7 +46,9 @@ def capture_commands(target, *, maximum_bytes_billed=None, dry_run=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args(argv)
+    parser.add_argument("--maximum-bytes-billed", type=int)
+    parser.add_argument("--dry-run", action="store_true", help="Print commands that estimate bytes without fetching rows")
+    args = parser.parse_args(argv)
     try:
         commands = capture_commands(
             sandbox_target(), maximum_bytes_billed=args.maximum_bytes_billed, dry_run=args.dry_run,

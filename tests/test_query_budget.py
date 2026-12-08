@@ -1,12 +1,17 @@
+from contextlib import redirect_stdout
+import io
+import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from ingestion.fixtures import generate
 from test_sandbox_setup import TARGET
 from warehouse.landing.export import publish
 from warehouse.landing.reconcile import reconciliation_plan
-from warehouse.mart_evidence import capture_commands
+from warehouse.mart_evidence import capture_commands, main
 
 
 class QueryBudgetTests(unittest.TestCase):
@@ -40,3 +45,12 @@ class QueryBudgetTests(unittest.TestCase):
         self.assertEqual(estimate[-1], normal[-1])
         self.assertIn("--maximum_bytes_billed=1024", estimate)
         self.assertNotIn("--dry_run", normal)
+
+    @patch.dict(os.environ, TARGET, clear=True)
+    def test_mart_cli_parses_capture_options(self):
+        for args in ([], ["--maximum-bytes-billed", "1024", "--dry-run"]):
+            with self.subTest(args=args), redirect_stdout(io.StringIO()) as output:
+                main(args)
+                command = json.loads(output.getvalue())["delivery"]
+                self.assertEqual("--dry_run" in command, bool(args))
+                self.assertEqual("--maximum_bytes_billed=1024" in command, bool(args))
