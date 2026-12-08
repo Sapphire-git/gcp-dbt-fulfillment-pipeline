@@ -6,7 +6,10 @@ from tempfile import TemporaryDirectory
 
 from ingestion.fixtures import generate
 from warehouse.landing.export import publish
-from warehouse.landing.state import publication_status, register_publication
+from warehouse.landing.plan import deployment_plan
+from warehouse.landing.state import (
+    publication_status, register_publication, registered_publication_status,
+)
 
 
 def receipt(job):
@@ -61,3 +64,20 @@ class PublicationStateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "different publication plan"):
             register_publication(self.database, self.packages[0], *self.args[:-1], "EU")
         self.assertEqual(publication_status(self.database, self.identity), initial)
+
+    def test_registered_readiness_does_not_modify_registry(self):
+        plan = deployment_plan(self.packages[0], *self.args)
+        original = self.database.read_bytes()
+        status = registered_publication_status(self.database, plan)
+        self.assertFalse(status["ready"])
+        with self.assertRaisesRegex(ValueError, "not registered"):
+            registered_publication_status(self.database, {**plan, "batch_id": "unknown"})
+        conflict = deployment_plan(self.packages[1], *self.args)
+        with self.assertRaisesRegex(ValueError, "different publication plan"):
+            registered_publication_status(self.database, conflict)
+        self.assertEqual(self.database.read_bytes(), original)
+        publication_status(self.database, self.identity, [receipt(job) for job in status["pending_jobs"]])
+        reconciled = self.database.read_bytes()
+        self.assertEqual(registered_publication_status(self.database, plan),
+                         {"ready": True, "pending_jobs": []})
+        self.assertEqual(self.database.read_bytes(), reconciled)

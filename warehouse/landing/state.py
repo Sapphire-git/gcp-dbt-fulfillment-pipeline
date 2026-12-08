@@ -4,6 +4,7 @@ import hashlib
 import json
 import sqlite3
 from contextlib import closing
+from pathlib import Path
 
 from warehouse.landing.plan import deployment_plan
 
@@ -69,4 +70,29 @@ def publication_status(database, identity, receipts=()):
             )
         }
         pending = [job for job_id, job in jobs.items() if job_id not in completed]
+    return {"ready": not pending, "pending_jobs": pending}
+
+
+def registered_publication_status(database, plan):
+    """Read readiness for the exact plan without creating rows or tables."""
+    encoded = json.dumps(plan, sort_keys=True)
+    with closing(sqlite3.connect(Path(database).resolve().as_uri() + "?mode=ro", uri=True)) as connection:
+        row = connection.execute(
+            "SELECT identity, plan FROM publications WHERE batch_id = ?", (plan["batch_id"],)
+        ).fetchone()
+        if row is None:
+            raise ValueError("Publication batch is not registered")
+        identity, stored_plan = row
+        if stored_plan != encoded:
+            raise ValueError("Batch already registered with a different publication plan")
+        receipt_table = connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'load_receipts'"
+        ).fetchone()
+        completed = {}
+        if receipt_table:
+            completed = dict(connection.execute(
+                "SELECT job_id, output_rows FROM load_receipts WHERE identity = ?", (identity,)
+            ))
+    pending = [job for job in plan["jobs"]
+               if completed.get(job["job_id"]) != job["expected_rows"]]
     return {"ready": not pending, "pending_jobs": pending}

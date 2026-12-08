@@ -9,7 +9,7 @@ import subprocess
 
 from demo.acceptance import AS_OF
 from warehouse.landing.plan import deployment_plan
-from warehouse.landing.state import publication_status, register_publication
+from warehouse.landing.state import registered_publication_status
 from warehouse.setup_sandbox import ROOT, sandbox_target
 
 CUTOFF = json.dumps({"fulfillment_as_of": AS_OF}, separators=(",", ":"))
@@ -38,9 +38,8 @@ def main(argv=None):
         if args.execute:
             if args.registry is None or not args.registry.is_file():
                 raise ValueError("--execute requires an existing publication registry")
-            for package in packages:
-                identity = register_publication(args.registry, package, *publication_target)
-                if not publication_status(args.registry, identity)["ready"]:
+            for package, plan in zip(packages, plans):
+                if not registered_publication_status(args.registry, plan)["ready"]:
                     raise ValueError(f"Publication still pending for {package}")
     except (OSError, ValueError, sqlite3.Error) as error:
         parser.error(str(error))
