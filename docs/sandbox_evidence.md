@@ -5,6 +5,22 @@ seed 42 in a dedicated fixture environment. Keep evidence outside the
 repository. Record the source Git SHA, target project and location, fixed
 cutoff, and any incomplete check in the evidence index.
 
+## Review capture costs
+
+Pass `--maximum-bytes-billed` to either local query planner to add a
+per-query BigQuery cap. For example, to preview the mart estimate commands
+with a 100 MiB cap:
+
+```bash
+python -m warehouse.mart_evidence --maximum-bytes-billed 104857600 --dry-run
+```
+
+The landing planner accepts the same options. Keep estimate plans separate
+from the capture commands and omit `--dry-run` when generating the commands
+that return evidence rows. Generating either plan is local. An authorized
+reader can run the reviewed estimate commands against the sandbox. Apply a
+separate total budget for repeated queries, loads and dbt work.
+
 ## Landing reconciliation
 
 Generate one plan per verified package from the repository root:
@@ -100,12 +116,17 @@ Once the landing, mart and dbt checks pass, produce an index outside the
 capture directory and verify it after copying the bundle:
 
 ```bash
-python -m warehouse.evidence_index "$demo/evidence" > "$demo/evidence-index.json"
-python -m warehouse.evidence_index "$demo/evidence" --verify "$demo/evidence-index.json"
+REVIEWED_SHA="$(git rev-parse HEAD)"
+python -m warehouse.evidence_index "$demo/evidence" --git-sha "$REVIEWED_SHA" \
+  > "$demo/evidence-index.json"
+python -m warehouse.evidence_index "$demo/evidence" --git-sha "$REVIEWED_SHA" \
+  --verify "$demo/evidence-index.json"
 ```
 
 Keep the original index as the comparison reference. It covers 19 required
-capture files and checks their bytes. Keep source Git SHA, sandbox location,
-job records and restricted package manifests with the handoff separately.
+capture files and checks their bytes. The index also records the supplied
+Git SHA, exported sandbox target and fixture cutoff. For a copied bundle,
+compare against the independently reviewed SHA and target. Keep job records
+and restricted package manifests with the handoff separately.
 An offline rehearsal uses synthetic captures and does not establish that
 warehouse queries or dbt tests ran.

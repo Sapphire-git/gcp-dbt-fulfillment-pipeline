@@ -1,9 +1,14 @@
 import hashlib
+import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
-from warehouse.evidence_index import REQUIRED_FILES, evidence_index, verify_index
+from test_sandbox_setup import TARGET
+
+from warehouse.evidence_index import REQUIRED_FILES, evidence_index, run_provenance, verify_index
 
 
 class EvidenceIndexTests(unittest.TestCase):
@@ -26,3 +31,20 @@ class EvidenceIndexTests(unittest.TestCase):
             (directory / "dbt/manifest.json").unlink()
             with self.assertRaisesRegex(ValueError, "dbt/manifest.json"):
                 evidence_index(directory)
+
+    @patch.dict(os.environ, TARGET, clear=True)
+    def test_records_and_verifies_reviewed_provenance(self):
+        with TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for name in REQUIRED_FILES:
+                path = directory / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            provenance = run_provenance("a" * 40)
+            index = json.loads(json.dumps(evidence_index(directory, provenance=provenance)))
+            self.assertEqual(index["provenance"], provenance)
+            self.assertEqual(verify_index(directory, index, provenance=provenance), [])
+            with self.assertRaisesRegex(ValueError, "provenance"):
+                verify_index(directory, index, provenance=run_provenance("b" * 40))
+            with self.assertRaisesRegex(ValueError, "full lowercase"):
+                run_provenance("abc")

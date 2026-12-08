@@ -1,12 +1,10 @@
-# Next session — December 8, noon IST
+# Next session — Accelerated closeout · December 8–9 IST
 
-Verify the morning PR, its hosted checks and the acceptance artifact before
-editing. Keep December 9–10 feature completion and December 12 handoff
-targets. Develop offline.
+The December 8 noon hosted workflow passed. Complete offline release verification and handoff by December 9 IST.
 
 | Proposed commit | Purpose and dependencies | Validation and definition of done |
 | --- | --- | --- |
-| feat: record sandbox run provenance with the evidence index | Record the reviewed target, Git SHA and fixture cutoff beside capture digests. Depends on the preflight and index. | Exercise matching and conflicting provenance, and confirm a copied index preserves those inputs. |
-| feat: add a reader query byte cap to capture plans | Bound individual landing and mart queries using one explicit optional budget input. Depends on existing query planners. | Verify omission preserves existing commands and a valid cap reaches both planners while invalid values fail locally. |
-| test: verify the portable evidence bundle with provenance | Combine the capture plan metadata and files from the synthetic rehearsal. Depends on both prior changes. | Verify a copied bundle passes and a mismatched target, SHA or changed capture is surfaced. |
-| docs: document the budget and provenance checks for handoff | Walk the reader procedure and clarify which release and warehouse evidence remains open. Depends on the preceding checks. | Rehearse examples offline, validate links and sequence at least four follow-on tasks. |
+| fix: make the dbt readiness check read-only | Query the existing publication registry without adding a batch or modifying receipts. Depends on the current plan identity and receipt schema. | Verify an unregistered batch fails, ready batches pass and the database is unchanged. |
+| feat: report registered publication readiness for readers | Expose a local status CLI for each verified package and target. Depends on the read-only registry check. | Verify complete, pending, missing and conflicting states with a temporary registry and no SDK imports. |
+| test: rehearse recovery before the reader smoke build | Surface a partial publication, recover the missing receipt and confirm the build gate and status CLI agree. Depends on both prior changes. | Exercise the reader commands with fixture packages and injected doubles, preserving job identity. |
+| docs: record feature closeout evidence and remaining release gates | Update the runbook, roadmap, development log and remaining plan after the rehearsal. | Validate reader examples, integrate the ready PRs through normal review controls and record offline evidence for the final release commit. |
