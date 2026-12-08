@@ -32,3 +32,11 @@ class QueryBudgetTests(unittest.TestCase):
                     capture_commands(TARGET, maximum_bytes_billed=invalid)
             with self.assertRaises(ValueError):
                 reconciliation_plan(*target, maximum_bytes_billed=0)
+
+    def test_dry_run_flag_is_opt_in_and_can_be_combined_with_cap(self):
+        normal = capture_commands(TARGET)["delivery"]
+        estimate = capture_commands(TARGET, maximum_bytes_billed=1024, dry_run=True)["delivery"]
+        self.assertIn("--dry_run", estimate)
+        self.assertEqual(estimate[-1], normal[-1])
+        self.assertIn("--maximum_bytes_billed=1024", estimate)
+        self.assertNotIn("--dry_run", normal)

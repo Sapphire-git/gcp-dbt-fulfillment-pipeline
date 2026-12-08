@@ -24,7 +24,7 @@ MARTS = {
 }
 
 
-def capture_commands(target, *, maximum_bytes_billed=None):
+def capture_commands(target, *, maximum_bytes_billed=None, dry_run=False):
     project = target["DBT_BIGQUERY_PROJECT"]
     dataset = target["DBT_BIGQUERY_DATASET"]
     location = target["DBT_BIGQUERY_LOCATION"]
@@ -38,7 +38,7 @@ def capture_commands(target, *, maximum_bytes_billed=None):
         commands[key] = [
             "bq", f"--project_id={project}", f"--location={location}",
             "--format=prettyjson", "query", "--use_legacy_sql=false",
-            *query_budget_flags(maximum_bytes_billed), "--max_rows=1000",
+            *query_budget_flags(maximum_bytes_billed, dry_run=dry_run), "--max_rows=1000",
             f"SELECT {fields} FROM `{project}.{dataset}.{mart}` ORDER BY {', '.join(grain)}",
         ]
     return commands
@@ -48,7 +48,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args(argv)
     try:
-        commands = capture_commands(sandbox_target(), maximum_bytes_billed=args.maximum_bytes_billed)
+        commands = capture_commands(
+            sandbox_target(), maximum_bytes_billed=args.maximum_bytes_billed, dry_run=args.dry_run,
+        )
     except ValueError as error:
         parser.error(str(error))
     print(json.dumps(commands, indent=2, sort_keys=True))
