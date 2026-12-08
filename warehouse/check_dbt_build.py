@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from demo.acceptance import AS_OF
+
 REQUIRED_MODELS = {
     f"model.fulfillment.{name}" for name in (
         "stg_orders", "stg_carrier", "stg_returns", "int_order_delivery",
@@ -22,6 +24,12 @@ def check_build(manifest, run_results):
     invocation = manifest["metadata"]["invocation_id"]
     if not invocation or invocation != run_results["metadata"]["invocation_id"]:
         raise ValueError("Manifest and run results must come from the same invocation")
+    variables = run_results.get("args", {}).get("vars", {})
+    if isinstance(variables, str):
+        # The documented launcher supplies JSON, which is also valid YAML.
+        variables = json.loads(variables)
+    if not isinstance(variables, dict) or variables.get("fulfillment_as_of") != AS_OF:
+        raise ValueError(f"Run results must record fulfillment_as_of={AS_OF}")
     nodes = manifest["nodes"]
     tests = {key for key in nodes if key.startswith("test.fulfillment.")}
     missing_nodes = sorted((REQUIRED_MODELS | REQUIRED_TESTS) - nodes.keys())
@@ -40,6 +48,7 @@ def check_build(manifest, run_results):
     }
     return {
         "invocation_id": invocation,
+        "fulfillment_as_of": AS_OF,
         "models_expected": len(REQUIRED_MODELS),
         "tests_expected": len(tests | REQUIRED_TESTS),
         "missing_nodes": missing_nodes,

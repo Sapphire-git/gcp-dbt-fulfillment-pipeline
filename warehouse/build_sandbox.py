@@ -1,16 +1,18 @@
 """Plan the fixture dbt build or run it after both publications reconcile."""
 
 import argparse
+import json
 from pathlib import Path
 import shlex
 import sqlite3
 import subprocess
 
+from demo.acceptance import AS_OF
 from warehouse.landing.plan import deployment_plan
 from warehouse.landing.state import publication_status, register_publication
 from warehouse.setup_sandbox import ROOT, sandbox_target
 
-CUTOFF = '{"fulfillment_as_of":"2026-12-01T09:00:00Z"}'
+CUTOFF = json.dumps({"fulfillment_as_of": AS_OF}, separators=(",", ":"))
 
 
 def main(argv=None):

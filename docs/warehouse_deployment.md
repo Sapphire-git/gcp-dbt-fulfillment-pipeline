@@ -21,6 +21,22 @@ input objects and write access to landing only. Grant the dbt principal job
 creation, read access to landing and write access to the dbt dataset. Have
 the environment owner review permission grants separately.
 
+## Preflight the reader sandbox
+
+Export the environment inputs above and copy the unchanged example dbt
+profile to `"$PROFILE_DIR/profiles.yml"`. Choose the package parent and an
+existing parent directory for the durable SQLite registry.
+
+```bash
+python -m warehouse.preflight --profiles-dir "$PROFILE_DIR" \
+  --packages "$demo/output" --registry "$PUBLICATION_REGISTRY"
+```
+
+The preflight reads local files and checks whether the three tools are on
+PATH. It prints the target and command arguments for review without
+creating resources, packages or registry entries. Confirm identity, cost
+envelope and tool versions separately before any optional execution.
+
 ## Set up a fresh reader sandbox
 
 Export the four BigQuery inputs above and `LANDING_BUCKET` (the bucket name

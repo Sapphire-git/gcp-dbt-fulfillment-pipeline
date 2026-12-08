@@ -351,3 +351,22 @@ This handoff documents the checked commands and the [December 8 plan](next_sessi
 The default suite passed 41 tests with one opt-in Airflow skip. Four of six
 acceptance gates are verified. Actual warehouse build and smoke evidence remain
 unverified. No Google Cloud operations were performed.
+
+## Day 13 — December 8, 2026, 8 AM IST
+
+**Day status: complete for the planned offline scope upon publication of this handoff.**
+PR #18 at `09b9664` passed its
+[hosted workflow](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/47764080734)
+and listed the fixture reference artifact. No open issues were returned.
+
+| Verified commit | Change and rationale | Actual checks |
+| --- | --- | --- |
+| [d85b08f35782d872a921d67e56c64eae2ec3f868](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/d85b08f35782d872a921d67e56c64eae2ec3f868) | `warehouse/build_sandbox.py` and `warehouse/check_dbt_build.py` share the fixture cutoff and check it in saved run arguments so evidence from a different window fails. | Validated mapping and JSON-string argument forms, missing and incorrect cutoff, and the default suite. |
+| [624c46ca6c43465cca3d8abe4baa4d96e9479227](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/624c46ca6c43465cca3d8abe4baa4d96e9479227) | `warehouse/preflight.py` uses existing target and setup helpers to list local prerequisites and review commands before publication. | Checked a valid plan, missing and modified profile, conflicting datasets and no subprocess calls. |
+| [38d0ae187ac2f9823247efae1a6ad3d157a3fbb2](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/commit/38d0ae187ac2f9823247efae1a6ad3d157a3fbb2) | `tests/test_preflight_handoff.py` feeds generated history and delta arguments through the publication and build previews and checks the mart target. | The test passed with real fixture packages. No subprocess, cloud client or registry creation occurred. |
+
+The documentation handoff adds reader preflight instructions, the release review
+order and the [noon plan](next_session.md). The default suite passed 44 tests
+with one opt-in Airflow skip. Four of six gates are verified. Warehouse dbt
+execution and the live smoke test remain unverified. No Google Cloud calls
+were made.
