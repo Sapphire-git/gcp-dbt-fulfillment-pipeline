@@ -1,14 +1,10 @@
-# Next session — November 30 noon IST
+# Next session — Accelerated closeout · December 8–9 IST
 
-Verify the morning branch, PR and log against remote history. Base work on
-the latest verified delivery models. If still under review, document the dependency.
-Keep warehouse execution pending approved access.
+The December 8 noon hosted workflow passed. Complete offline release verification and handoff by December 9 IST.
 
-## Tomorrow's Planned Commits
-
-| Proposed commit | Purpose and dependency | Validation and definition of done |
+| Proposed commit | Purpose and dependencies | Validation and definition of done |
 | --- | --- | --- |
-| feat: track overdue orders at an explicit cutoff | Build an as-of backlog model from order-grain delivery. Treat delivery after the cutoff as open at the cutoff. | Verify open, already delivered, missing promise and exact cutoff cases using fixed inputs. |
-| feat: model mature return cohorts | Join staged returns to staged order lines by both keys. Apply the 30-day observation window and explicit cutoff before product and order-date aggregation. | Check partial returns, late returns, immature cohorts and line-level reconciliation. |
-| test: validate fulfillment relationships and KPI grain | Add dbt grain and relationship checks for delivery and returns after their models are available. | Run offline fixtures and attempt a clean dbt parse when the adapter is available. Record actual results and remaining warehouse checks. |
-| docs: record cohort validation and plan orchestration | Document model grain, observation rules, evidence and sequencing after tests. | Cross-check README commands, acceptance checklist and the next plan against the verified branch. |
+| fix: make the dbt readiness check read-only | Query the existing publication registry without adding a batch or modifying receipts. Depends on the current plan identity and receipt schema. | Verify an unregistered batch fails, ready batches pass and the database is unchanged. |
+| feat: report registered publication readiness for readers | Expose a local status CLI for each verified package and target. Depends on the read-only registry check. | Verify complete, pending, missing and conflicting states with a temporary registry and no SDK imports. |
+| test: rehearse recovery before the reader smoke build | Surface a partial publication, recover the missing receipt and confirm the build gate and status CLI agree. Depends on both prior changes. | Exercise the reader commands with fixture packages and injected doubles, preserving job identity. |
+| docs: record feature closeout evidence and remaining release gates | Update the runbook, roadmap, development log and remaining plan after the rehearsal. | Validate reader examples, integrate the ready PRs through normal review controls and record offline evidence for the final release commit. |
