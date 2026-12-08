@@ -20,6 +20,5 @@ repository's review and merge controls.
 PR #18's [offline workflow](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/47764080734)
 passed and produced the
 [fixture reference](https://github.com/Sapphire-git/gcp-dbt-fulfillment-pipeline/actions/runs/47764080734/artifacts/16034803096).
-The [acceptance matrix](acceptance.md) tracks four verified gates and two
-partial gates. A reader can collect warehouse model and smoke evidence using
+The [acceptance matrix](acceptance.md) tracks offline evidence and the remaining checks on the integrated release commit. A reader can optionally collect live warehouse evidence using
 the [sandbox guide](warehouse_deployment.md) in an approved environment.
