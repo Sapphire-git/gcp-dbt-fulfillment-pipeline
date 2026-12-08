@@ -14,11 +14,10 @@ from test_sandbox_setup import TARGET
 class SandboxBuildTest(unittest.TestCase):
     @patch.dict(os.environ, TARGET, clear=True)
     @patch.object(build_sandbox, "deployment_plan")
-    @patch.object(build_sandbox, "register_publication", side_effect=["one", "two"] * 2)
-    @patch.object(build_sandbox, "publication_status")
+    @patch.object(build_sandbox, "registered_publication_status")
     @patch("subprocess.run")
     def test_requires_both_publications_and_propagates_build_failure(
-        self, run, status, register, plan,
+        self, run, status, plan,
     ):
         plan.side_effect = [{"batch_id": name, "jobs": [1]} for name in ("history", "delta")] * 3
         with tempfile.TemporaryDirectory() as temporary:
@@ -31,7 +30,7 @@ class SandboxBuildTest(unittest.TestCase):
                 build_sandbox.main(args)
             self.assertIn(build_sandbox.CUTOFF, output.getvalue())
             run.assert_not_called()
-            register.assert_not_called()
+            status.assert_not_called()
 
             status.side_effect = [{"ready": True}, {"ready": False}, {"ready": True}, {"ready": True}]
             with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
